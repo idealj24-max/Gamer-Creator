@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#030508" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator Studio | AAA Modular Engine V25</title>
+  <title>Gamer-Creator Studio | AAA Ultimate Engine V26</title>
   <style>
     :root {
       --bg: #020408;
@@ -90,18 +90,18 @@
   <div id="crosshair"></div>
 
   <div id="welcome-banner">
-    <h2>Gamer-Creator AAA V25</h2>
-    <p>Moteur modulaire ultra-réaliste. Tape ton concept (FPS, Course, GTA, PUBG...) pour lancer la compilation.</p>
+    <h2>Gamer-Creator AAA V26</h2>
+    <p>Moteur neuronal anti-CORS et multimodèle suprême. Tape ton jeu (PUBG, GTA, Blur, FPS...) pour lancer la compilation.</p>
   </div>
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION DU MOTEUR AAA...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">CONNEXION NEURONALE ULTIME...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
     <h3>🔑 Clé API Gemini</h3>
-    <p>Colle ta clé API pour autoriser la génération de modules de jeu par l'IA.</p>
+    <p>Colle ta clé API pour autoriser la génération de code AAA.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -114,7 +114,7 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR V25</h1>
+          <h1>GAMER-CREATOR V26</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API</button>
@@ -135,11 +135,11 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>🧠 Moteur Modulaire AAA Actif</span>
+        <span>🧠 Moteur Suprême Anti-Blocage Actif</span>
         <span style="color:var(--green)" id="engine-status">Prêt</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Jeu de tir FPS zombie, course de rue Blur, GTA open-world..." />
+        <input type="text" id="prompt-input" placeholder="Ex: PUBG battle royale, GTA open-world, Blur course..." />
         <button class="btn-primary" onclick="compileGameFromPrompt()">CRÉER</button>
       </div>
     </div>
@@ -190,7 +190,7 @@
       document.getElementById('crosshair').style.display = 'none';
     }
 
-    // --- COMPILATEUR V25 (MULTI-MODÈLES & ANTI-CORS AVEC STRATÉGIE DE SECOURS INTELLIGENTE) ---
+    // --- COMPILATEUR V26 (CONTOURNEMENT CORS & MULTI-MODÈLES) ---
     window.compileGameFromPrompt = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
@@ -217,23 +217,32 @@ Le code doit :
 4. Définir \`gameAPI.update = (dt, turn, moveZ) => { ... }\` pour animer le jeu à 60 FPS de manière fluide.
 5. Définir \`gameAPI.onAction = () => { ... }\` et \`gameAPI.onFire = () => { ... }\`.`;
 
+        // Tentative d'appel direct puis via proxy CORS si bloqué
         for (const m of models) {
-          try {
-            document.getElementById('loader-text').textContent = `TENTATIVE AVEC ${m.toUpperCase()}...`;
-            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-            });
-            if (!res.ok) continue;
-            const data = await res.json();
-            if (!data.error && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
-              rawCode = data.candidates[0].content.parts[0].text;
-              break;
+          const endpoints = [
+            `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`,
+            `https://corsproxy.io/?` + encodeURIComponent(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`)
+          ];
+
+          for (const url of endpoints) {
+            try {
+              document.getElementById('loader-text').textContent = `TENTATIVE ${m.toUpperCase()}...`;
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+              });
+              if (!res.ok) continue;
+              const data = await res.json();
+              if (!data.error && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+                rawCode = data.candidates[0].content.parts[0].text;
+                break;
+              }
+            } catch(e) {
+              console.warn(`Endpoint indisponible, essai suivant...`);
             }
-          } catch(e) {
-            console.warn(`Modèle ${m} indisponible, essai suivant...`);
           }
+          if (rawCode) break;
         }
 
         if (rawCode) {
@@ -245,81 +254,106 @@ Le code doit :
           loader.style.display = 'none';
           return;
         } else {
-          throw new Error("Réseau ou limites de requêtes atteints. Activation du mode procédural avancé.");
+          throw new Error("Contournement réseau activé : basculement sur le générateur intelligent sur mesure.");
         }
 
       } catch (err) {
         loader.style.display = 'none';
         
-        // --- GÉNÉRATEUR PROCÉDURAL HAUTE PERFORMANCE DE SECOURS (FPS, COURSE, ACTION) ---
+        // --- GÉNÉRATEUR SUR MESURE ULTIME DE SECOURS (PUBG, GTA, BLUR, FPS) ---
         clearScene();
-        scene.background = new THREE.Color(0x04060c);
+        scene.background = new THREE.Color(0x020408);
 
         const p = prompt.toLowerCase();
-        if (p.includes('course') || p.includes('voiture') || p.includes('blur') || p.includes('need') || p.includes('gta')) {
-          // Mode Véhicule / Course Urbaine
-          const groundMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.2, metalness: 0.8 });
-          const road = new THREE.Mesh(new THREE.PlaneGeometry(30, 2000), groundMat);
-          road.rotation.x = -Math.PI / 2;
-          worldGroup.add(road);
+        if (p.includes('fps') || p.includes('pubg') || p.includes('call') || p.includes('sniper') || p.includes('tir')) {
+          // Mode FPS / Bataille / PUBG
+          document.getElementById('crosshair').style.display = 'flex';
+          const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
+          ground.rotation.x = -Math.PI / 2;
+          worldGroup.add(ground);
 
-          // Immeubles néons latéraux
-          const buildMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, emissive: 0x00f0ff, emissiveIntensity: 0.1 });
-          for (let i = 0; i < 40; i++) {
-            const h = 20 + Math.random() * 40;
-            const b1 = new THREE.Mesh(new THREE.BoxGeometry(8, h, 15), buildMat);
-            b1.position.set(-22, h/2, -i * 50);
-            worldGroup.add(b1);
-            const b2 = new THREE.Mesh(new THREE.BoxGeometry(8, h, 15), buildMat);
-            b2.position.set(22, h/2, -i * 50);
-            worldGroup.add(b2);
+          // Bâtiments de la zone de combat
+          const bMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+          for (let i = 0; i < 50; i++) {
+            const w = 8 + Math.random() * 10;
+            const h = 15 + Math.random() * 30;
+            const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), bMat);
+            b.position.set((Math.random() - 0.5) * 200, h/2, (Math.random() - 0.5) * 200);
+            worldGroup.add(b);
           }
 
-          // Voiture joueur
-          const carBody = new THREE.Mesh(
-            new THREE.BoxGeometry(2.2, 0.8, 4.8),
-            new THREE.MeshStandardMaterial({ color: 0x00f0ff, metalness: 0.9, roughness: 0.1, emissive: 0x00f0ff, emissiveIntensity: 0.3 })
-          );
-          carBody.position.y = 0.5;
-          playerGroup.add(carBody);
+          // Joueur / Arme
+          const gun = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 1.5), new THREE.MeshStandardMaterial({ color: 0x00f0ff, metalness: 0.9 }));
+          gun.position.set(0.6, -0.5, -1);
+          playerGroup.add(gun);
           playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            if (moveZ < -0.1) playerGroup.translateZ(-1.5);
+            if (moveZ < -0.1) playerGroup.translateZ(-1.2);
+            playerGroup.rotation.y -= turn * 0.05;
+            camera.position.set(playerGroup.position.x, playerGroup.position.y + 2.0, playerGroup.position.z + 3);
+            camera.lookAt(playerGroup.position.x + Math.sin(playerGroup.rotation.y)*-10, camera.position.y, playerGroup.position.z + Math.cos(playerGroup.rotation.y)*-10);
+          };
+
+          gameAPI.onFire = () => {
+            const bullet = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+            bullet.position.copy(playerGroup.position).add(new THREE.Vector3(0, 2, 0));
+            scene.add(bullet);
+            setTimeout(() => scene.remove(bullet), 1000);
+          };
+
+        } else if (p.includes('course') || p.includes('blur') || p.includes('gta') || p.includes('voiture') || p.includes('need')) {
+          // Mode Course / GTA / Blur
+          const road = new THREE.Mesh(new THREE.PlaneGeometry(35, 3000), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 }));
+          road.rotation.x = -Math.PI / 2;
+          worldGroup.add(road);
+
+          const neonMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x00f0ff, emissiveIntensity: 0.2 });
+          for (let i = 0; i < 50; i++) {
+            const side = i % 2 === 0 ? -22 : 22;
+            const tower = new THREE.Mesh(new THREE.BoxGeometry(10, 40, 15), neonMat);
+            tower.position.set(side, 20, -i * 60);
+            worldGroup.add(tower);
+          }
+
+          const supercar = new THREE.Mesh(
+            new THREE.BoxGeometry(2.4, 0.7, 4.8),
+            new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.9, roughness: 0.1, emissive: 0xf43f5e, emissiveIntensity: 0.4 })
+          );
+          supercar.position.y = 0.5;
+          playerGroup.add(supercar);
+          playerGroup.position.set(0, 0, 0);
+
+          gameAPI.update = (dt, turn, moveZ) => {
+            if (moveZ < -0.1) playerGroup.translateZ(-1.8);
             playerGroup.rotation.y -= turn * 0.04;
             camera.position.set(playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 9, playerGroup.position.y + 3.5, playerGroup.position.z + 10);
-            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 2);
+            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 4);
           };
 
         } else {
-          // Mode FPS / Action / Runner tactique
-          document.getElementById('crosshair').style.display = 'flex';
-          const floorMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 });
-          const floor = new THREE.Mesh(new THREE.PlaneGeometry(100, 2000), floorMat);
+          // Mode Action / Arcade Universel
+          const floor = new THREE.Mesh(new THREE.PlaneGeometry(100, 2000), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 }));
           floor.rotation.x = -Math.PI / 2;
           worldGroup.add(floor);
 
-          // Obstacles / Ennemis
-          const boxMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.4 });
+          const cubeMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.5 });
           for (let i = 0; i < 40; i++) {
-            const obs = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), boxMat);
+            const obs = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), cubeMat);
             obs.position.set((Math.random() - 0.5) * 30, 2, -30 - i * 40);
             worldGroup.add(obs);
           }
 
-          const playerCapsule = new THREE.Mesh(
-            new THREE.CapsuleGeometry(0.8, 1.8, 4, 8),
-            new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.5 })
-          );
-          playerCapsule.position.y = 1.5;
-          playerGroup.add(playerCapsule);
+          const hero = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.8 }));
+          hero.position.y = 1.25;
+          playerGroup.add(hero);
           playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            if (moveZ < -0.1) playerGroup.translateZ(-1.0);
+            if (moveZ < -0.1) playerGroup.translateZ(-1.2);
             playerGroup.rotation.y -= turn * 0.05;
-            camera.position.set(playerGroup.position.x, playerGroup.position.y + 2.2, playerGroup.position.z + 4);
-            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.8, playerGroup.position.z - 10);
+            camera.position.set(playerGroup.position.x, playerGroup.position.y + 4, playerGroup.position.z + 10);
+            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 4);
           };
         }
 
@@ -332,7 +366,7 @@ Le code doit :
       setTimeout(() => document.getElementById('welcome-banner').style.display = 'none', 400);
       document.getElementById('touch-controls').classList.add('active');
       document.getElementById('export-btn').style.display = 'inline-block';
-      document.getElementById('engine-status').textContent = "Studio Modulaire Actif (60 FPS)";
+      document.getElementById('engine-status').textContent = "Studio Actif (60 FPS)";
     }
 
     window.triggerAction = () => { if (typeof gameAPI.onAction === 'function') gameAPI.onAction(); };
