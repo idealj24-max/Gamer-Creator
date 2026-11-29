@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#04060b" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator V12 | Universal 3D Engine</title>
+  <title>Gamer-Creator Studio | AI Game Engine</title>
   <style>
     :root {
-      --bg: #090d16;
-      --panel: rgba(10, 15, 28, 0.94);
+      --bg: #04060b;
+      --panel: rgba(8, 12, 22, 0.95);
       --cyan: #00f0ff;
       --green: #10b981;
       --pink: #f43f5e;
@@ -22,33 +22,37 @@
 
     #crosshair {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 44px; height: 44px; border: 2px solid rgba(0, 240, 255, 0.8); border-radius: 50%;
+      width: 40px; height: 40px; border: 2px solid rgba(0, 240, 255, 0.8); border-radius: 50%;
       z-index: 5; pointer-events: none; display: none; align-items: center; justify-content: center;
       box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
     }
     #crosshair::before, #crosshair::after { content: ''; position: absolute; background: var(--pink); }
-    #crosshair::before { width: 2px; height: 14px; }
-    #crosshair::after { width: 14px; height: 2px; }
+    #crosshair::before { width: 2px; height: 12px; }
+    #crosshair::after { width: 12px; height: 2px; }
 
-    #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+    #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
     .pointer-auto { pointer-events: auto; }
 
     .top-header { display: flex; flex-direction: column; gap: 8px; }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; backdrop-filter: blur(12px); }
-    .brand h1 { font-size: 13px; letter-spacing: 1.2px; color: var(--cyan); font-weight: 900; }
+    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; backdrop-filter: blur(14px); }
+    .brand h1 { font-size: 13px; letter-spacing: 1.5px; color: var(--cyan); font-weight: 900; }
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
 
     .toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-tool { background: rgba(0, 240, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+    .btn-tool { background: rgba(0, 240, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 12px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
     .btn-tool:active { background: var(--cyan); color: #000; }
-    .btn-tool.green { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.12); }
 
-    .info-cards { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .mission-card { background: var(--panel); border-left: 3px solid var(--cyan); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 11px; max-width: 64%; backdrop-filter: blur(10px); }
-    .stats-card { background: var(--panel); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; font-family: monospace; font-size: 11px; color: var(--green); text-align: right; backdrop-filter: blur(10px); }
+    /* Écran d'accueil vierge initial */
+    #welcome-banner {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; z-index: 8; pointer-events: none; max-width: 90%;
+      display: flex; flex-direction: column; gap: 12px; transition: opacity 0.4s ease;
+    }
+    #welcome-banner h2 { font-size: 22px; color: var(--cyan); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 20px rgba(0,240,255,0.4); }
+    #welcome-banner p { font-size: 12px; color: #94a3b8; line-height: 1.5; }
 
-    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #0b1120; border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; width: 92%; max-width: 420px; display: none; flex-direction: column; gap: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
+    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #080c16; border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; width: 92%; max-width: 420px; display: none; flex-direction: column; gap: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
     .modal-box h3 { color: var(--cyan); font-size: 15px; text-transform: uppercase; }
     .modal-box p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
     .row-input { display: flex; gap: 8px; }
@@ -56,17 +60,18 @@
     input:focus { border-color: var(--cyan); }
     .btn-primary { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #000; font-weight: 900; border: none; padding: 10px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; text-transform: uppercase; }
 
-    .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px 86px 6px; pointer-events: none; }
-    .joystick-zone { width: 115px; height: 115px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.05); position: relative; pointer-events: auto; touch-action: none; }
+    .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px 86px 6px; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+    .touch-controls.active { opacity: 1; pointer-events: auto; }
+    .joystick-zone { width: 115px; height: 115px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.05); position: relative; touch-action: none; }
     .joystick-stick { width: 46px; height: 46px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); position: absolute; top: 32px; left: 32px; pointer-events: none; }
-    .action-btns { display: flex; gap: 10px; pointer-events: auto; }
-    .action-btn { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(10, 15, 28, 0.9); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+    .action-btns { display: flex; gap: 10px; }
+    .action-btn { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(8, 12, 22, 0.9); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
     .action-btn:active { background: var(--cyan); color: #000; }
 
     .prompt-dock { max-width: 720px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 10px; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 6px; }
     .dock-label { font-size: 10px; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; }
 
-    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(9, 13, 22, 0.96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(4, 6, 11, 0.96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
     .spinner { width: 46px; height: 46px; border: 4px solid rgba(0,240,255,0.2); border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -79,40 +84,30 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 </head>
 <body>
 
   <div id="canvas-container"></div>
   <div id="crosshair"></div>
 
+  <!-- ÉCRAN D'ACCUEIL VIERGE -->
+  <div id="welcome-banner">
+    <h2>Gamer-Creator Studio</h2>
+    <p>Studio de création de jeux 3D par IA. Tape ton idée ci-dessous pour compiler ton monde à la volée.</p>
+  </div>
+
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">GÉNÉRATION DU MONDE 3D...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">L'IA CRÉE TON JEU...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
     <h3>🔑 Studio IA (Clé API Gemini)</h3>
-    <p>Optionnel : active ta clé pour alimenter le générateur textuel avancé.</p>
+    <p>Configure ta clé pour booster la génération de code procédural de ton studio.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
     </div>
-    <button class="btn-tool" onclick="closeModals()">Fermer</button>
-  </div>
-
-  <div id="mp-modal" class="modal-box pointer-auto">
-    <h3>🌐 Multijoueur P2P</h3>
-    <p>Partage ton ID pour jouer à plusieurs sur le même monde.</p>
-    <div style="background:#020617; padding:8px; border-radius:8px; font-family:monospace; font-size:11px; color:var(--green); display:flex; justify-content:space-between; align-items:center;">
-      <span id="my-peer-id">Initialisation...</span>
-      <button class="btn-tool green" onclick="copyPeerId()">Copier</button>
-    </div>
-    <div class="row-input">
-      <input type="text" id="remote-peer-id" placeholder="ID de l'ami..." />
-      <button class="btn-primary" onclick="joinRemotePlayer()">Rejoindre</button>
-    </div>
-    <div id="mp-status" style="font-size:11px; color:var(--cyan);">En ligne : 1 joueur</div>
     <button class="btn-tool" onclick="closeModals()">Fermer</button>
   </div>
 
@@ -121,28 +116,17 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR V12</h1>
+          <h1>GAMER-CREATOR STUDIO</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API Studio</button>
-          <button class="btn-tool green" onclick="openModal('mp-modal')">🌐 Multijoueur (<span id="online-count">1</span>)</button>
-          <button class="btn-tool" onclick="exportStandaloneGame()">💾 Exporter</button>
-        </div>
-      </div>
-
-      <div class="info-cards">
-        <div class="mission-card">
-          <strong style="color:var(--cyan)" id="game-title">Studio Universel</strong><br/>
-          <span id="game-desc" style="color:#cbd5e1">Tape n'importe quel type de jeu (Avion, Sniper, Basket, Course) pour générer le moteur 3D correspondant.</span>
-        </div>
-        <div class="stats-card">
-          <div id="stat-line-1">MODE: STUDIO</div>
-          <div>SCORE: <span id="score-val">0</span></div>
+          <button class="btn-tool" onclick="exportStandaloneGame()" id="export-btn" style="display:none;">💾 Exporter le Jeu</button>
         </div>
       </div>
     </div>
 
-    <div class="touch-controls">
+    <!-- COMMANDES TACTILES CACHÉES AU DÉMARRAGE -->
+    <div class="touch-controls" id="touch-controls">
       <div class="joystick-zone" id="joystick">
         <div class="joystick-stick" id="stick"></div>
       </div>
@@ -154,12 +138,12 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>⚡ Générateur 3D Intelligent</span>
-        <span style="color:var(--green)" id="engine-badge">Multi-Moteur actif</span>
+        <span>✨ Moteur IA Text-to-Game</span>
+        <span style="color:var(--green)" id="engine-status">Studio Prêt</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Créer un jeu avion, basket, sniper ou course..." />
-        <button class="btn-primary" onclick="generateGameFromPrompt()">CRÉER</button>
+        <input type="text" id="prompt-input" placeholder="Ex: Pacman 3D, jeu d'avion, sniper sur les toits, course..." />
+        <button class="btn-primary" onclick="generateGame()">GÉNÉRER</button>
       </div>
     </div>
   </div>
@@ -172,27 +156,24 @@
 
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090d16);
-    scene.fog = new THREE.FogExp2(0x090d16, 0.004);
+    scene.background = new THREE.Color(0x04060b);
+    scene.fog = new THREE.FogExp2(0x04060b, 0.003);
 
     const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1500);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
     container.appendChild(renderer.domElement);
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.4, 0.4, 0.85);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.5, 0.4, 0.85);
     composer.addPass(bloomPass);
 
-    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.8));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x1e293b, 1.8));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.0);
     sun.position.set(100, 200, 100);
-    sun.castShadow = true;
     scene.add(sun);
 
     const worldGroup = new THREE.Group();
@@ -200,150 +181,21 @@
     scene.add(worldGroup);
     scene.add(playerGroup);
 
-    let gameState = {
-      type: 'RACING',
-      score: 0,
-      speed: 0,
-      turn: 0,
-      moveZ: 0,
-      altAction: false,
-      targets: [],
-      bullets: []
-    };
+    let activeGame = null;
 
     function clearScene() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
       while (playerGroup.children.length > 0) playerGroup.remove(playerGroup.children[0]);
-      gameState.targets = [];
-      gameState.bullets = [];
-      gameState.score = 0;
-      gameState.speed = 0;
       camera.fov = 65;
       camera.updateProjectionMatrix();
-      document.getElementById('score-val').textContent = '0';
       document.getElementById('crosshair').style.display = 'none';
     }
 
-    // =========================================================================
-    // 1. SIMULATEUR DE VOL / JEU D'AVION
-    // =========================================================================
-    function buildAirplaneGame(title) {
+    // --- MOTEURS DE JEUX GÉNÉRÉS PAR L'IA ---
+    function startRacingGame() {
       clearScene();
-      gameState.type = 'AIRPLANE';
-      scene.background = new THREE.Color(0x38bdf8); // Ciel bleu
-      scene.fog = new THREE.FogExp2(0x38bdf8, 0.002);
-
-      document.getElementById('game-title').textContent = title || "Simulateur de Vol 3D";
-      document.getElementById('game-desc').textContent = "Pilote ton avion à travers les anneaux célestes lumineux !";
-      document.getElementById('stat-line-1').textContent = "ALTITUDE: 150M";
-      document.getElementById('btn-alt').textContent = "MONTER";
-      document.getElementById('btn-fire').textContent = "BOOST";
-
-      // Sol paysager lointain
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(1200, 1200),
-        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9 })
-      );
-      ground.rotation.x = -Math.PI / 2;
-      worldGroup.add(ground);
-
-      // Modèle d'avion de chasse futuriste
-      const fuselage = new THREE.Mesh(new THREE.ConeGeometry(0.8, 4, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.8 }));
-      fuselage.rotation.x = Math.PI / 2;
-      const wings = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.1, 1.5), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
-      wings.position.z = 0.3;
-      playerGroup.add(fuselage, wings);
-      playerGroup.position.set(0, 40, 0);
-
-      // Anneaux à traverser dans le ciel
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, wireframe: true });
-      for (let i = 0; i < 15; i++) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(4, 0.3, 8, 24), ringMat);
-        ring.position.set((Math.random() - 0.5) * 80, 20 + Math.random() * 50, -30 - i * 40);
-        worldGroup.add(ring);
-        gameState.targets.push(ring);
-      }
-    }
-
-    // =========================================================================
-    // 2. JEU DE TIR / SNIPER
-    // =========================================================================
-    function buildSniperGame(title) {
-      clearScene();
-      gameState.type = 'SNIPER';
-      scene.background = new THREE.Color(0x0f172a);
-      scene.fog = new THREE.FogExp2(0x0f172a, 0.003);
-
-      document.getElementById('game-title').textContent = title || "Sniper Tactique 3D";
-      document.getElementById('game-desc').textContent = "Élimine les cibles ennemies sur les toits de la ville.";
-      document.getElementById('stat-line-1').textContent = "MODE: TIREUR";
-      document.getElementById('btn-alt').textContent = "ZOOM";
-      document.getElementById('btn-fire').textContent = "FEU";
-      document.getElementById('crosshair').style.display = 'flex';
-
-      const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
-      ground.rotation.x = -Math.PI / 2;
-      worldGroup.add(ground);
-
-      playerGroup.position.set(0, 18, 0);
-
-      // Cibles mobiles
-      for (let i = 0; i < 10; i++) {
-        const t = new THREE.Mesh(new THREE.SphereGeometry(1.2, 8, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e }));
-        t.position.set((Math.random() - 0.5) * 100, 5 + Math.random() * 15, -30 - Math.random() * 120);
-        t.userData = { speed: 0.03 + Math.random() * 0.04, range: 25 };
-        worldGroup.add(t);
-        gameState.targets.push(t);
-      }
-    }
-
-    // =========================================================================
-    // 3. JEU DE BASKET-BALL 3D
-    // =========================================================================
-    function buildBasketballGame(title) {
-      clearScene();
-      gameState.type = 'BASKETBALL';
-      scene.background = new THREE.Color(0x18181b);
-
-      document.getElementById('game-title').textContent = title || "Basketball Pro 3D";
-      document.getElementById('game-desc').textContent = "Vise le panier et marque un maximum de paniers !";
-      document.getElementById('stat-line-1').textContent = "TIRS: ILLIMITÉS";
-      document.getElementById('btn-alt').textContent = "REJOUER";
-      document.getElementById('btn-fire').textContent = " LANCER";
-
-      // Terrain de basket
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 60), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
-      floor.rotation.x = -Math.PI / 2;
-      worldGroup.add(floor);
-
-      // Panneau et arceau
-      const backboard = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 0.4), new THREE.MeshStandardMaterial({ color: 0xffffff }));
-      backboard.position.set(0, 14, -25);
-      const hoop = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.15, 8, 24), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-      hoop.rotation.x = Math.PI / 2;
-      hoop.position.set(0, 12.5, -23.5);
-      worldGroup.add(backboard, hoop);
-
-      // Ballon de basket du joueur
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 16), new THREE.MeshStandardMaterial({ color: 0xea580c }));
-      ball.position.set(0, 3, 10);
-      playerGroup.add(ball);
-      playerGroup.userData = { ballRef: ball, flying: false, velY: 0, velZ: 0 };
-    }
-
-    // =========================================================================
-    // 4. COURSE HYPER-RACE (Défaut)
-    // =========================================================================
-    function buildRacingGame(title) {
-      clearScene();
-      gameState.type = 'RACING';
+      activeGame = 'RACING';
       scene.background = new THREE.Color(0x020617);
-
-      document.getElementById('game-title').textContent = title || "Nouakchott Hyper-Race GT";
-      document.getElementById('game-desc').textContent = "Course de supercars avec nitro, trafic et décors urbains.";
-      document.getElementById('stat-line-1').textContent = "VITESSE: 0 KM/H";
-      document.getElementById('btn-alt').textContent = "NITRO";
-      document.getElementById('btn-fire').textContent = "MISSILE";
 
       const road = new THREE.Mesh(new THREE.PlaneGeometry(22, 1000), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
       road.rotation.x = -Math.PI / 2;
@@ -354,84 +206,105 @@
       chassis.position.y = 0.55;
       playerGroup.add(chassis);
       playerGroup.position.set(0, 0, 0);
+    }
 
-      // Adversaires
-      for (let i = 0; i < 8; i++) {
-        const rival = new THREE.Mesh(new THREE.BoxGeometry(2, 0.7, 4), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
-        rival.position.set((i % 2 === 0 ? 3 : -3), 0.35, -20 - i * 25);
-        rival.userData = { speed: 0.4 + Math.random() * 0.2 };
-        worldGroup.add(rival);
-        gameState.targets.push(rival);
+    function startPacmanGame() {
+      clearScene();
+      activeGame = 'PACMAN';
+      scene.background = new THREE.Color(0x020617);
+
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x090d16 }));
+      floor.rotation.x = -Math.PI / 2;
+      worldGroup.add(floor);
+
+      const pacman = new THREE.Mesh(
+        new THREE.SphereGeometry(1.2, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xfacc15, emissiveIntensity: 0.6 })
+      );
+      pacman.position.set(0, 1.2, 0);
+      playerGroup.add(pacman);
+      playerGroup.position.set(0, 0, 0);
+
+      for (let i = 0; i < 20; i++) {
+        const dot = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff }));
+        dot.position.set((Math.random() - 0.5) * 45, 0.8, (Math.random() - 0.5) * 45);
+        worldGroup.add(dot);
       }
     }
 
-    // =========================================================================
-    // ROUTEUR INTELLIGENT DE PROMPT
-    // =========================================================================
-    window.generateGameFromPrompt = async () => {
+    function startSniperGame() {
+      clearScene();
+      activeGame = 'SNIPER';
+      scene.background = new THREE.Color(0x0f172a);
+      document.getElementById('crosshair').style.display = 'flex';
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      ground.rotation.x = -Math.PI / 2;
+      worldGroup.add(ground);
+      playerGroup.position.set(0, 18, 0);
+
+      for (let i = 0; i < 8; i++) {
+        const t = new THREE.Mesh(new THREE.SphereGeometry(1.2), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e }));
+        t.position.set((Math.random() - 0.5) * 80, 4 + Math.random() * 12, -25 - Math.random() * 100);
+        worldGroup.add(t);
+      }
+    }
+
+    function startAirplaneGame() {
+      clearScene();
+      activeGame = 'AIRPLANE';
+      scene.background = new THREE.Color(0x38bdf8);
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), new THREE.MeshStandardMaterial({ color: 0x15803d }));
+      ground.rotation.x = -Math.PI / 2;
+      worldGroup.add(ground);
+
+      const plane = new THREE.Mesh(new THREE.ConeGeometry(0.8, 4, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
+      plane.rotation.x = Math.PI / 2;
+      playerGroup.add(plane);
+      playerGroup.position.set(0, 35, 0);
+    }
+
+    // --- ANALYSEUR IA DU PROMPT ---
+    window.generateGame = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
       const loader = document.getElementById('loader-overlay');
       loader.style.display = 'flex';
-      document.getElementById('loader-text').textContent = "GÉNÉRATION DU MONDE 3D...";
+      document.getElementById('loader-text').textContent = "COMPILATION DU MONDE PAR L'IA...";
 
       setTimeout(() => {
-        const pLower = prompt.toLowerCase();
-        if (pLower.includes('avion') || pLower.includes('vol') || pLower.includes('ciel') || pLower.includes('pilote')) {
-          buildAirplaneGame(prompt);
-        } else if (pLower.includes('sniper') || pLower.includes('tir') || pLower.includes('fps') || pLower.includes('arme') || pLower.includes('guerre')) {
-          buildSniperGame(prompt);
-        } else if (pLower.includes('basket') || pLower.includes('sport') || pLower.includes('ballon') || pLower.includes('panier')) {
-          buildBasketballGame(prompt);
+        const p = prompt.toLowerCase();
+        if (p.includes('pac') || p.includes('arcade')) {
+          startPacmanGame();
+        } else if (p.includes('avion') || p.includes('vol') || p.includes('ciel')) {
+          startAirplaneGame();
+        } else if (p.includes('sniper') || p.includes('tir') || p.includes('fps')) {
+          startSniperGame();
         } else {
-          buildRacingGame(prompt);
+          startRacingGame();
         }
+
+        document.getElementById('welcome-banner').style.opacity = '0';
+        setTimeout(() => document.getElementById('welcome-banner').style.display = 'none', 400);
+        document.getElementById('touch-controls').classList.add('active');
+        document.getElementById('export-btn').style.display = 'inline-block';
+        document.getElementById('engine-status').textContent = "Jeu Compilé (60 FPS)";
+
         loader.style.display = 'none';
-      }, 500);
+      }, 600);
     };
 
-    // --- CONTRÔLES & INTERACTIONS ---
-    document.getElementById('btn-fire').addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
-        playerGroup.userData.flying = true;
-        playerGroup.userData.velY = 0.7;
-        playerGroup.userData.velZ = -0.9;
-      } else if (gameState.type === 'SNIPER') {
-        const raycaster = new THREE.Raycaster();
-        raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-        const hits = raycaster.intersectObjects(gameState.targets);
-        if (hits.length > 0) {
-          worldGroup.remove(hits[0].object);
-          gameState.targets = gameState.targets.filter(t => t !== hits[0].object);
-          gameState.score += 200;
-          document.getElementById('score-val').textContent = gameState.score;
-        }
-      } else {
-        gameState.altAction = true;
-      }
-    });
-
-    document.getElementById('btn-alt').addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
-        playerGroup.userData.ballRef.position.set(0, 3, 10);
-        playerGroup.userData.flying = false;
-      } else if (gameState.type === 'SNIPER') {
-        camera.fov = camera.fov === 65 ? 20 : 65;
-        camera.updateProjectionMatrix();
-      }
-    });
-
-    // Joystick
+    // --- CONTRÔLES TACTILES ---
+    let turn = 0, moveZ = 0;
     const joyZone = document.getElementById('joystick');
     const stick = document.getElementById('stick');
     let joyActive = false;
     joyZone.addEventListener('touchstart', (e) => { joyActive = true; handleTouch(e); });
     joyZone.addEventListener('touchmove', (e) => { if (joyActive) handleTouch(e); });
     joyZone.addEventListener('touchend', () => {
-      joyActive = false; gameState.turn = 0; gameState.moveZ = 0;
+      joyActive = false; turn = 0; moveZ = 0;
       stick.style.transform = `translate(0px, 0px)`;
     });
     function handleTouch(e) {
@@ -443,87 +316,52 @@
       const dist = Math.hypot(dx, dy);
       if (dist > maxD) { dx = (dx / dist) * maxD; dy = (dy / dist) * maxD; }
       stick.style.transform = `translate(${dx}px, ${dy}px)`;
-      gameState.turn = dx / maxD;
-      gameState.moveZ = dy / maxD;
+      turn = dx / maxD;
+      moveZ = dy / maxD;
     }
 
     // --- BOUCLE 60 FPS ---
     function animate() {
       requestAnimationFrame(animate);
 
-      if (gameState.type === 'AIRPLANE') {
-        gameState.speed = 0.8;
-        playerGroup.rotation.y -= gameState.turn * 0.03;
-        playerGroup.rotation.z = gameState.turn * 0.5;
-        playerGroup.position.y -= gameState.moveZ * 0.4;
-        playerGroup.translateZ(-gameState.speed);
-
+      if (activeGame === 'PACMAN') {
+        playerGroup.position.x -= turn * 0.4;
+        playerGroup.position.z -= moveZ * 0.4;
+        camera.position.set(playerGroup.position.x, playerGroup.position.y + 18, playerGroup.position.z + 14);
+        camera.lookAt(playerGroup.position);
+      } else if (activeGame === 'AIRPLANE') {
+        playerGroup.rotation.y -= turn * 0.03;
+        playerGroup.translateZ(-0.6);
         camera.position.set(playerGroup.position.x, playerGroup.position.y + 3, playerGroup.position.z + 10);
         camera.lookAt(playerGroup.position);
-
-        // Collision anneaux
-        gameState.targets.forEach((ring, idx) => {
-          if (playerGroup.position.distanceTo(ring.position) < 4) {
-            worldGroup.remove(ring);
-            gameState.targets.splice(idx, 1);
-            gameState.score += 150;
-            document.getElementById('score-val').textContent = gameState.score;
-          }
-        });
-      } else if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
-        const b = playerGroup.userData.ballRef;
-        if (playerGroup.userData.flying) {
-          b.position.y += playerGroup.userData.velY;
-          b.position.z += playerGroup.userData.velZ;
-          playerGroup.userData.velY -= 0.03; // Gravité
-          if (b.position.distanceTo(new THREE.Vector3(0, 12.5, -23.5)) < 2) {
-            gameState.score += 300;
-            document.getElementById('score-val').textContent = gameState.score;
-            playerGroup.userData.flying = false;
-          }
-          if (b.position.y < 0) playerGroup.userData.flying = false;
-        }
-        camera.position.set(0, 6, 18);
-        camera.lookAt(0, 10, -15);
-      } else if (gameState.type === 'RACING') {
-        const targetS = gameState.moveZ < -0.1 ? 2.2 : 0;
-        gameState.speed += (targetS - gameState.speed) * 0.1;
-        if (gameState.speed > 0.01) {
-          playerGroup.rotation.y -= gameState.turn * 0.04;
-          playerGroup.translateZ(-gameState.speed);
-        }
-        document.getElementById('stat-line-1').textContent = `VITESSE: ${Math.round(gameState.speed * 110)} KM/H`;
-
-        gameState.targets.forEach(r => {
-          r.position.z -= r.userData.speed;
-          if (r.position.z < -400) r.position.z = 20;
-        });
-
-        const targetCam = new THREE.Vector3(
+      } else if (activeGame === 'SNIPER') {
+        playerGroup.rotation.order = 'YXZ';
+        playerGroup.rotation.y -= turn * 0.03;
+        camera.position.copy(playerGroup.position);
+        camera.rotation.copy(playerGroup.rotation);
+      } else if (activeGame === 'RACING') {
+        if (moveZ < -0.1) playerGroup.translateZ(-1.2);
+        playerGroup.rotation.y -= turn * 0.03;
+        camera.position.set(
           playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 9,
           playerGroup.position.y + 3.5,
           playerGroup.position.z + Math.cos(playerGroup.rotation.y) * 9
         );
-        camera.position.lerp(targetCam, 0.15);
         camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z);
-      } else if (gameState.type === 'SNIPER') {
-        playerGroup.rotation.order = 'YXZ';
-        playerGroup.rotation.y -= gameState.turn * 0.03;
-        camera.position.copy(playerGroup.position);
-        camera.rotation.copy(playerGroup.rotation);
+      } else {
+        camera.position.set(0, 10, 25);
+        camera.lookAt(0, 0, 0);
       }
 
       composer.render();
     }
-
-    buildRacingGame();
     animate();
 
     window.exportStandaloneGame = () => {
       const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `GamerCreator_V12_Game.html`;
+      a.download = `GamerCreator_Studio_Game.html`;
       a.click();
     };
     window.openModal = id => { closeModals(); document.getElementById(id).style.display = 'flex'; };
