@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#030712" />
+  <meta name="theme-color" content="#020617" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator Studio | Engine V8</title>
+  <title>Gamer-Creator Pro | Next-Gen Engine V9</title>
   <style>
     :root {
-      --bg: #030712;
-      --panel: rgba(8, 13, 24, 0.94);
+      --bg: #020617;
+      --panel: rgba(5, 9, 18, 0.95);
       --cyan: #00f0ff;
-      --green: #00ff88;
-      --pink: #ff0055;
+      --green: #10b981;
+      --pink: #f43f5e;
       --text: #f8fafc;
       --border: rgba(0, 240, 255, 0.4);
     }
@@ -25,39 +25,39 @@
 
     .top-header { display: flex; flex-direction: column; gap: 8px; }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; backdrop-filter: blur(12px); }
+    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; backdrop-filter: blur(14px); }
     .brand h1 { font-size: 13px; letter-spacing: 1.5px; color: var(--cyan); font-weight: 900; }
-    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.5s infinite; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.5s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     .toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-tool { background: rgba(0, 240, 255, 0.15); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
     .btn-tool:active { background: var(--cyan); color: #000; }
-    .btn-tool.green { border-color: var(--green); color: var(--green); background: rgba(0, 255, 136, 0.12); }
+    .btn-tool.green { border-color: var(--green); color: var(--green); background: rgba(16, 185, 129, 0.15); }
 
     .info-cards { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .mission-card { background: var(--panel); border-left: 3px solid var(--cyan); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 11px; max-width: 65%; backdrop-filter: blur(10px); }
     .stats-card { background: var(--panel); border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; font-family: monospace; font-size: 11px; color: var(--green); text-align: right; backdrop-filter: blur(10px); }
 
-    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #0a101d; border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; width: 92%; max-width: 420px; display: none; flex-direction: column; gap: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
+    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #070d1d; border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; width: 92%; max-width: 420px; display: none; flex-direction: column; gap: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
     .modal-box h3 { color: var(--cyan); font-size: 15px; text-transform: uppercase; }
     .modal-box p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
     .row-input { display: flex; gap: 8px; }
-    input[type="text"], input[type="password"] { flex: 1; background: #030712; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 8px; font-size: 12px; outline: none; user-select: text; }
+    input[type="text"], input[type="password"] { flex: 1; background: #020617; border: 1px solid #1e293b; color: #fff; padding: 10px; border-radius: 8px; font-size: 12px; outline: none; user-select: text; }
     input:focus { border-color: var(--cyan); }
-    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0077ff); color: #000; font-weight: 900; border: none; padding: 10px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; text-transform: uppercase; }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #000; font-weight: 900; border: none; padding: 10px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; text-transform: uppercase; }
 
     .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px 86px 6px; pointer-events: none; }
-    .joystick-zone { width: 115px; height: 115px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.05); position: relative; pointer-events: auto; touch-action: none; }
-    .joystick-stick { width: 46px; height: 46px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 20px var(--cyan); position: absolute; top: 32px; left: 32px; pointer-events: none; }
+    .joystick-zone { width: 115px; height: 115px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.05); position: relative; pointer-events: auto; touch-action: none; }
+    .joystick-stick { width: 46px; height: 46px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 22px var(--cyan); position: absolute; top: 32px; left: 32px; pointer-events: none; }
     .action-btns { display: flex; gap: 10px; pointer-events: auto; }
-    .action-btn { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(3, 7, 18, 0.85); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); }
+    .action-btn { width: 58px; height: 58px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(2, 6, 23, 0.9); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
     .action-btn:active { background: var(--cyan); color: #000; }
 
     .prompt-dock { max-width: 720px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 10px; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 6px; }
     .dock-label { font-size: 10px; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; }
 
-    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(3, 7, 18, 0.96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(2, 6, 23, 0.97); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
     .spinner { width: 46px; height: 46px; border: 4px solid rgba(0,240,255,0.2); border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
@@ -78,13 +78,12 @@
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">GÉNÉRATION DU MONDE 3D & COMPILATION...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION PROCEDURALE V9 & SHADERS NEXT-GEN...</div>
   </div>
 
-  <!-- Modale Clé API Studio -->
   <div id="api-modal" class="modal-box pointer-auto">
     <h3>🔑 Studio IA (Clé API Gemini)</h3>
-    <p>Configure ta clé API pour donner vie à tes idées de jeux de course, d'arcade ou d'action.</p>
+    <p>Configure ta clé pour que l'IA génère en profondeur les paramètres physiques, les pistes et les comportements dynamiques.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -92,11 +91,10 @@
     <button class="btn-tool" onclick="closeModals()">Fermer</button>
   </div>
 
-  <!-- Modale Multijoueur Embarquée dans le Jeu -->
   <div id="mp-modal" class="modal-box pointer-auto">
-    <h3>🌐 Multijoueur en Ligne (Jeu de Course)</h3>
-    <p>Affronte un ami en direct dans ce jeu ! Partage ton ID ou rejoins sa session P2P.</p>
-    <div style="background:#030712; padding:8px; border-radius:8px; font-family:monospace; font-size:11px; color:var(--green); display:flex; justify-content:space-between; align-items:center;">
+    <h3>🌐 Multijoueur en Ligne Pro</h3>
+    <p>Connecte-toi avec un autre joueur en temps réel via PeerJS pour faire la course sur la même piste.</p>
+    <div style="background:#020617; padding:8px; border-radius:8px; font-family:monospace; font-size:11px; color:var(--green); display:flex; justify-content:space-between; align-items:center;">
       <span id="my-peer-id">Initialisation réseau...</span>
       <button class="btn-tool green" onclick="copyPeerId()">Copier</button>
     </div>
@@ -104,7 +102,7 @@
       <input type="text" id="remote-peer-id" placeholder="ID de l'ami..." />
       <button class="btn-primary" onclick="joinRemotePlayer()">Rejoindre</button>
     </div>
-    <div id="mp-status" style="font-size:11px; color:var(--cyan);">Joueurs connectés : 1 (Pilote Solo)</div>
+    <div id="mp-status" style="font-size:11px; color:var(--cyan);">Joueurs en ligne : 1 (Pilote Solo)</div>
     <button class="btn-tool" onclick="closeModals()">Fermer</button>
   </div>
 
@@ -113,23 +111,23 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR STUDIO</h1>
+          <h1>GAMER-CREATOR PRO</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API Studio</button>
           <button class="btn-tool green" onclick="openModal('mp-modal')">🌐 Multijoueur (<span id="online-count">1</span>)</button>
-          <button class="btn-tool" onclick="exportStandaloneGame()">💾 Exporter le Jeu</button>
+          <button class="btn-tool" onclick="exportStandaloneGame()">💾 Exporter</button>
         </div>
       </div>
 
       <div class="info-cards">
         <div class="mission-card">
-          <strong style="color:var(--cyan)" id="game-title">Nouakchott NFS Ultimate</strong><br/>
-          <span id="game-desc" style="color:#cbd5e1">Jeu de course de supercars avec nitro, parcs et mode multijoueur en ligne intégré !</span>
+          <strong style="color:var(--cyan)" id="game-title">Nouakchott Hyper-Race V9</strong><br/>
+          <span id="game-desc" style="color:#cbd5e1">Moteur physique avancé, véhicules aérodynamiques et graphismes PBR immersifs.</span>
         </div>
         <div class="stats-card">
+          <div>VITESSE: <span id="speed-val">0</span> KM/H</div>
           <div>SCORE: <span id="score-val">0</span></div>
-          <div>MODE: <span style="color:var(--cyan)">COURSE RACING</span></div>
         </div>
       </div>
     </div>
@@ -139,19 +137,19 @@
         <div class="joystick-stick" id="stick"></div>
       </div>
       <div class="action-btns">
-        <button class="action-btn" id="btn-boost">NITRO</button>
-        <button class="action-btn" id="btn-fire" style="border-color:var(--pink); color:var(--pink);">TIR</button>
+        <button class="action-btn" id="btn-boost">TURBO</button>
+        <button class="action-btn" id="btn-fire" style="border-color:var(--pink); color:var(--pink);">LASER</button>
       </div>
     </div>
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>✨ Gamer-Creator Text-to-Game Studio</span>
-        <span style="color:var(--green)">WebGL / 60 FPS</span>
+        <span>⚡ Générateur Procédural Next-Gen</span>
+        <span style="color:var(--green)">WebGL 60 FPS / PBR</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Course de supercar de nuit à Nouakchott avec trafic et boost..." />
-        <button class="btn-primary" onclick="generateGameFromStudio()">CRÉER</button>
+        <input type="text" id="prompt-input" placeholder="Ex: Course de supercars futuriste à Nouakchott avec gratte-ciels néons et trafic..." />
+        <button class="btn-primary" onclick="generateProGame()">GÉNÉRER</button>
       </div>
     </div>
   </div>
@@ -162,29 +160,29 @@
     import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
     import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
-    // --- MOTEUR GRAPHIQUE 3D ---
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030712);
-    scene.fog = new THREE.FogExp2(0x030712, 0.008);
+    scene.background = new THREE.Color(0x020617);
+    scene.fog = new THREE.FogExp2(0x020617, 0.007);
 
-    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1500);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.4;
+    renderer.toneMappingExposure = 1.6;
     container.appendChild(renderer.domElement);
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.4, 0.4, 0.7);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 2.0, 0.4, 0.65);
     composer.addPass(bloomPass);
 
-    scene.add(new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 1.8));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 2.8);
-    dirLight.position.set(50, 100, 50);
+    scene.add(new THREE.AmbientLight(0x1e293b, 2.5));
+    const dirLight = new THREE.DirectionalLight(0x00f0ff, 4.5);
+    dirLight.position.set(100, 200, 100);
     dirLight.castShadow = true;
     scene.add(dirLight);
 
@@ -193,99 +191,123 @@
     scene.add(worldGroup);
     scene.add(playerGroup);
 
-    let gameState = { score: 0, speed: 0.5, boost: false, turn: 0, moveZ: 0, collectibles: [], enemies: [], bullets: [] };
+    let physics = { speed: 0, maxSpeed: 1.8, acceleration: 0.03, friction: 0.96, boost: false, turn: 0, moveZ: 0 };
+    let gameData = { score: 0, collectibles: [], enemies: [], bullets: [] };
 
-    // Construction de la Supercar de Course
-    function buildRaceCar(primaryColor = 0xff0055) {
+    // --- CONSTRUCTION D'UNE SUPERCAR PRO (Formes fluides aérodynamiques) ---
+    function buildProSupercar(colorHex = 0xf43f5e) {
       while (playerGroup.children.length > 0) playerGroup.remove(playerGroup.children[0]);
 
-      const chassis = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 0.65, 4.4),
-        new THREE.MeshStandardMaterial({ color: primaryColor, metalness: 0.9, roughness: 0.1 })
-      );
-      chassis.position.y = 0.55;
-      playerGroup.add(chassis);
+      // Corps principal fuselé
+      const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.92, roughness: 0.08 });
+      const mainBody = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.5, 4.2), bodyMat);
+      mainBody.position.y = 0.5;
+      mainBody.castShadow = true;
+      playerGroup.add(mainBody);
 
-      const cabin = new THREE.Mesh(
-        new THREE.BoxGeometry(1.4, 0.5, 2.0),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.1 })
-      );
-      cabin.position.set(0, 1.0, -0.2);
+      // Habitacle aérodynamique teinté
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.85 });
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.45, 1.9), glassMat);
+      cabin.position.set(0, 0.88, -0.1);
       playerGroup.add(cabin);
 
-      const hlMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x00f0ff, emissiveIntensity: 4.0 });
-      const hl1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.15, 0.2), hlMat);
-      hl1.position.set(0.75, 0.55, -2.25);
-      const hl2 = hl1.clone(); hl2.position.x = -0.75;
-      playerGroup.add(hl1, hl2);
+      // Aileron arrière sport
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.08, 0.5), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.8 }));
+      wing.position.set(0, 1.05, -1.9);
+      playerGroup.add(wing);
+
+      // Phares LED perçants
+      const ledMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x00f0ff, emissiveIntensity: 6.0 });
+      const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.12, 0.2), ledMat);
+      l1.position.set(0.75, 0.5, -2.15);
+      const l2 = l1.clone(); l2.position.x = -0.75;
+      playerGroup.add(l1, l2);
+
+      // Échappement & Flamme Nitro
+      const flameMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 8.0 });
+      const flame = new THREE.Mesh(new THREE.ConeGeometry(0.25, 1.2, 8), flameMat);
+      flame.rotation.x = Math.PI / 2;
+      flame.position.set(0, 0.5, -2.5);
+      flame.name = "nitroFlame";
+      flame.visible = false;
+      playerGroup.add(flame);
     }
 
-    // Construction de la map de course
-    function buildRacingWorld(config) {
+    // --- CONSTRUCTION DU MONDE PRO (Immeubles détaillés + Route et parcs) ---
+    function buildProWorld(config) {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-      gameState.collectibles = [];
-      gameState.enemies = [];
-      gameState.bullets = [];
-      gameState.score = 0;
+      gameData.collectibles = [];
+      gameData.enemies = [];
+      gameData.bullets = [];
+      gameData.score = 0;
 
       document.getElementById('game-title').textContent = config.title;
       document.getElementById('game-desc').textContent = config.description;
       document.getElementById('score-val').textContent = '0';
 
-      // Sol goudron
+      // Sol goudronné
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(700, 700),
-        new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.35, metalness: 0.6 })
+        new THREE.PlaneGeometry(900, 900),
+        new THREE.MeshStandardMaterial({ color: 0x060913, roughness: 0.25, metalness: 0.7 })
       );
       ground.rotation.x = -Math.PI / 2;
       ground.receiveShadow = true;
       worldGroup.add(ground);
 
-      const grid = new THREE.GridHelper(700, 140, 0x00f0ff, 0x1e293b);
-      grid.position.y = 0.05;
-      grid.material.opacity = 0.35;
+      const grid = new THREE.GridHelper(900, 180, 0x00f0ff, 0x1e293b);
+      grid.position.y = 0.04;
+      grid.material.opacity = 0.3;
       grid.material.transparent = true;
       worldGroup.add(grid);
 
-      buildRaceCar(config.carColor || 0xff0055);
+      buildProSupercar(config.carColor || 0xf43f5e);
       playerGroup.position.set(0, 0, 0);
       playerGroup.rotation.set(0, 0, 0);
 
-      // Immeubles de la ville
-      const bMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2, metalness: 0.8 });
-      for (let i = 0; i < 60; i++) {
-        const angle = (i / 60) * Math.PI * 2;
-        const dist = 50 + Math.random() * 160;
+      // Gratte-ciels architecturaux de la mégapole
+      const bMat = new THREE.MeshStandardMaterial({ color: 0x0b1329, roughness: 0.2, metalness: 0.9 });
+      const neonMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 3.5 });
+
+      for (let i = 0; i < 80; i++) {
+        const angle = (i / 80) * Math.PI * 2;
+        const dist = 70 + Math.random() * 180;
         const x = Math.cos(angle) * dist;
         const z = Math.sin(angle) * dist;
-        const w = 10, d = 10, h = 25 + Math.random() * 55;
+        const w = 12, d = 12, h = 30 + Math.random() * 70;
+
         const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), bMat);
-        b.position.set(x, h/2, z);
+        b.position.set(x, h / 2, z);
+        b.castShadow = true; b.receiveShadow = true;
         worldGroup.add(b);
+
+        // Anneau lumineux au sommet
+        const topRing = new THREE.Mesh(new THREE.BoxGeometry(w + 0.4, 0.8, d + 0.4), neonMat);
+        topRing.position.set(x, h - 0.5, z);
+        worldGroup.add(topRing);
       }
 
-      // Cristaux / Mallettes à collecter
-      const itemMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 2.5 });
-      for (let i = 0; i < 30; i++) {
-        const item = new THREE.Mesh(new THREE.OctahedronGeometry(1.1), itemMat);
-        item.position.set((Math.random() - 0.5) * 180, 1.3, (Math.random() - 0.5) * 180);
-        worldGroup.add(item);
-        gameState.collectibles.push(item);
+      // Cristaux d'énergie à collecter
+      const crystalMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 3.0, metalness: 0.8 });
+      for (let i = 0; i < 40; i++) {
+        const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(1.2), crystalMat);
+        crystal.position.set((Math.random() - 0.5) * 220, 1.4, (Math.random() - 0.5) * 220);
+        worldGroup.add(crystal);
+        gameData.collectibles.push(crystal);
       }
 
-      // Véhicules rivaux / Obstacles
-      const rivalMat = new THREE.MeshStandardMaterial({ color: 0xff0055, emissive: 0xff0044, emissiveIntensity: 1.2 });
-      for (let i = 0; i < 6; i++) {
-        const rival = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.9, 4.2), rivalMat);
-        rival.position.set((Math.random() - 0.5) * 140, 0.5, (Math.random() - 0.5) * 140);
-        rival.userData = { angle: Math.random() * Math.PI * 2, speed: 0.3 + Math.random() * 0.2 };
+      // Véhicules rivaux autonomes
+      const rivalMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 1.5 });
+      for (let i = 0; i < 8; i++) {
+        const rival = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.8, 4.0), rivalMat);
+        rival.position.set((Math.random() - 0.5) * 180, 0.4, (Math.random() - 0.5) * 180);
+        rival.userData = { angle: Math.random() * Math.PI * 2, speed: 0.35 + Math.random() * 0.25 };
         worldGroup.add(rival);
-        gameState.enemies.push(rival);
+        gameData.enemies.push(rival);
       }
     }
 
-    // --- SYNTHÈSE SÉCURISÉE AVEC SECOURS (FALLBACK) ---
-    window.generateGameFromStudio = async () => {
+    // --- GÉNÉRATION INTELLIGENTE (API GEMINI OU SECOURS) ---
+    window.generateProGame = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
@@ -296,12 +318,12 @@
       let config = {
         title: prompt.slice(0, 28),
         description: prompt,
-        carColor: 0xff0055
+        carColor: 0xf43f5e
       };
 
       try {
         if (apiKey) {
-          const sys = `Tu es l'IA du studio Gamer-Creator. Renvoie UNIQUEMENT un JSON strict sans markdown contenant la configuration du jeu de course: {"title":"Titre","description":"Description","carColor":16711825}`;
+          const sys = `Tu es l'architecte du moteur Gamer-Creator Pro. Renvoie UNIQUEMENT un JSON strict sans markdown: {"title":"Titre","description":"Description","carColor":15974238}`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -316,36 +338,34 @@
           }
         }
       } catch (e) {
-        console.warn("Utilisation de la configuration locale de secours.");
+        console.warn("Mode secours local activé.");
       } finally {
-        buildRacingWorld(config);
+        buildProWorld(config);
         loader.style.display = 'none';
       }
     };
 
-    // --- MULTIJOUEUR EN LIGNE EMBARQUÉ DANS LE JEU (PEERJS) ---
+    // --- MULTIJOUEUR EN LIGNE (PEERJS) ---
     let peer = null;
     const remotePlayers = {};
 
     function initMultiplayer() {
       try {
         peer = new Peer();
-        peer.on('open', (id) => {
-          document.getElementById('my-peer-id').textContent = id;
-        });
+        peer.on('open', (id) => { document.getElementById('my-peer-id').textContent = id; });
         peer.on('connection', (conn) => setupPeerConnection(conn));
       } catch (e) {
-        document.getElementById('my-peer-id').textContent = "Mode Hors-Ligne";
+        document.getElementById('my-peer-id').textContent = "Hors-Ligne";
       }
     }
 
     function setupPeerConnection(conn) {
       conn.on('open', () => {
         const remoteMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(2.1, 0.9, 4.2),
-          new THREE.MeshStandardMaterial({ color: 0x00ff88, emissive: 0x00ff88, emissiveIntensity: 0.8 })
+          new THREE.BoxGeometry(2.0, 0.8, 4.0),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 1.0 })
         );
-        remoteMesh.position.y = 0.5;
+        remoteMesh.position.y = 0.4;
         scene.add(remoteMesh);
         remotePlayers[conn.peer] = { conn, mesh: remoteMesh };
         updateOnlineCount();
@@ -353,7 +373,7 @@
 
       conn.on('data', (data) => {
         if (data.type === 'POS' && remotePlayers[conn.peer]) {
-          remotePlayers[conn.peer].mesh.position.set(data.x, 0.5, data.z);
+          remotePlayers[conn.peer].mesh.position.set(data.x, 0.4, data.z);
           remotePlayers[conn.peer].mesh.rotation.y = data.ry;
         }
       });
@@ -377,20 +397,18 @@
     };
 
     window.copyPeerId = () => {
-      const id = document.getElementById('my-peer-id').textContent;
-      navigator.clipboard.writeText(id);
-      alert("ID Multijoueur copié : " + id);
+      navigator.clipboard.writeText(document.getElementById('my-peer-id').textContent);
+      alert("ID copié dans le presse-papier !");
     };
 
     function updateOnlineCount() {
       const count = Object.keys(remotePlayers).length + 1;
       document.getElementById('online-count').textContent = count;
-      document.getElementById('mp-status').textContent = `Joueurs connectés en direct : ${count}`;
+      document.getElementById('mp-status').textContent = `Pilotes en ligne : ${count}`;
     }
-
     initMultiplayer();
 
-    // --- CONTRÔLES TACTILES ---
+    // --- CONTRÔLES TACTILES & PHYSIQUE AVANCÉE ---
     const joyZone = document.getElementById('joystick');
     const stick = document.getElementById('stick');
     let joyActive = false;
@@ -398,7 +416,7 @@
     joyZone.addEventListener('touchstart', (e) => { joyActive = true; handleTouch(e); });
     joyZone.addEventListener('touchmove', (e) => { if (joyActive) handleTouch(e); });
     joyZone.addEventListener('touchend', () => {
-      joyActive = false; gameState.turn = 0; gameState.moveZ = 0;
+      joyActive = false; physics.turn = 0; physics.moveZ = 0;
       stick.style.transform = `translate(0px, 0px)`;
     });
 
@@ -411,86 +429,100 @@
       const dist = Math.hypot(dx, dy);
       if (dist > maxD) { dx = (dx / dist) * maxD; dy = (dy / dist) * maxD; }
       stick.style.transform = `translate(${dx}px, ${dy}px)`;
-      gameState.turn = dx / maxD;
-      gameState.moveZ = dy / maxD;
+      physics.turn = dx / maxD;
+      physics.moveZ = dy / maxD;
     }
 
-    document.getElementById('btn-boost').addEventListener('touchstart', () => gameState.boost = true);
-    document.getElementById('btn-boost').addEventListener('touchend', () => gameState.boost = false);
+    const nitroFlame = playerGroup.getObjectByName("nitroFlame");
+    document.getElementById('btn-boost').addEventListener('touchstart', () => {
+      physics.boost = true;
+      const flame = playerGroup.getObjectByName("nitroFlame");
+      if (flame) flame.visible = true;
+    });
+    document.getElementById('btn-boost').addEventListener('touchend', () => {
+      physics.boost = false;
+      const flame = playerGroup.getObjectByName("nitroFlame");
+      if (flame) flame.visible = false;
+    });
 
+    // Tir Laser
     document.getElementById('btn-fire').addEventListener('touchstart', () => {
-      const bullet = new THREE.Mesh(
-        new THREE.SphereGeometry(0.4, 8, 8),
-        new THREE.MeshStandardMaterial({ color: 0xff0055, emissive: 0xff0055, emissiveIntensity: 5.0 })
+      const laser = new THREE.Mesh(
+        new THREE.SphereGeometry(0.35, 8, 8),
+        new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 6.0 })
       );
-      bullet.position.copy(playerGroup.position);
-      bullet.position.y = 0.8;
-      bullet.rotation.y = playerGroup.rotation.y;
-      bullet.userData = { life: 60 };
-      worldGroup.add(bullet);
-      gameState.bullets.push(bullet);
+      laser.position.copy(playerGroup.position);
+      laser.position.y = 0.6;
+      laser.rotation.y = playerGroup.rotation.y;
+      laser.userData = { life: 50 };
+      worldGroup.add(laser);
+      gameData.bullets.push(laser);
     });
 
     window.exportStandaloneGame = () => {
-      const htmlContent = document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `Nouakchott_NFS_Multiplayer.html`;
+      a.download = `GamerCreator_Pro_Game.html`;
       a.click();
     };
 
-    // --- BOUCLE DE JEU 60 FPS ---
+    // --- BOUCLE 60 FPS PHYSIQUE & RENDU ---
     let frameCount = 0;
     function animate() {
       requestAnimationFrame(animate);
       frameCount++;
 
-      const spd = gameState.boost ? gameState.speed * 2.2 : gameState.speed;
-      playerGroup.rotation.y -= gameState.turn * 0.055;
-      playerGroup.translateZ(-spd);
+      // Modèle physique de vitesse avec accélération et inertie
+      const targetSpeed = physics.moveZ < 0 ? (physics.boost ? physics.maxSpeed * 1.8 : physics.maxSpeed) : 0;
+      physics.speed += (targetSpeed - physics.speed) * 0.1;
+      physics.speed *= physics.friction;
 
+      if (Math.abs(physics.speed) > 0.01) {
+        playerGroup.rotation.y -= physics.turn * 0.045 * (physics.speed / physics.maxSpeed);
+        playerGroup.translateZ(-physics.speed);
+      }
+
+      document.getElementById('speed-val').textContent = Math.round(Math.abs(physics.speed) * 120);
+
+      // Synchro multijoueur
       if (frameCount % 3 === 0) {
         Object.values(remotePlayers).forEach(p => {
-          if (p.conn.open) {
-            p.conn.send({ type: 'POS', x: playerGroup.position.x, z: playerGroup.position.z, ry: playerGroup.rotation.y });
-          }
+          if (p.conn.open) p.conn.send({ type: 'POS', x: playerGroup.position.x, z: playerGroup.position.z, ry: playerGroup.rotation.y });
         });
       }
 
-      // Collision Cristaux
-      for (let i = gameState.collectibles.length - 1; i >= 0; i--) {
-        const item = gameState.collectibles[i];
-        item.rotation.y += 0.04;
-        if (playerGroup.position.distanceTo(item.position) < 2.8) {
-          worldGroup.remove(item);
-          gameState.collectibles.splice(i, 1);
-          gameState.score += 100;
-          document.getElementById('score-val').textContent = gameState.score;
+      // Cristaux
+      for (let i = gameData.collectibles.length - 1; i >= 0; i--) {
+        const c = gameData.collectibles[i];
+        c.rotation.y += 0.03;
+        if (playerGroup.position.distanceTo(c.position) < 2.6) {
+          worldGroup.remove(c);
+          gameData.collectibles.splice(i, 1);
+          gameData.score += 150;
+          document.getElementById('score-val').textContent = gameData.score;
         }
       }
 
-      // IA Rivaux
-      gameState.enemies.forEach(rival => {
-        rival.position.x += Math.cos(rival.userData.angle) * rival.userData.speed;
-        rival.position.z += Math.sin(rival.userData.angle) * rival.userData.speed;
-        if (Math.random() < 0.02) rival.userData.angle += (Math.random() - 0.5) * 2;
+      // Ennemis IA
+      gameData.enemies.forEach(r => {
+        r.position.x += Math.cos(r.userData.angle) * r.userData.speed;
+        r.position.z += Math.sin(r.userData.angle) * r.userData.speed;
+        if (Math.random() < 0.015) r.userData.angle += (Math.random() - 0.5) * 2;
       });
 
-      // Projectiles
-      for (let i = gameState.bullets.length - 1; i >= 0; i--) {
-        const b = gameState.bullets[i];
-        b.translateZ(-2.2);
+      // Lasers
+      for (let i = gameData.bullets.length - 1; i >= 0; i--) {
+        const b = gameData.bullets[i];
+        b.translateZ(-2.5);
         b.userData.life--;
-        if (b.userData.life <= 0) {
-          worldGroup.remove(b);
-          gameState.bullets.splice(i, 1);
-        }
+        if (b.userData.life <= 0) { worldGroup.remove(b); gameData.bullets.splice(i, 1); }
       }
 
+      // Caméra cinématique fluide
       const targetCam = new THREE.Vector3(
         playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 11,
-        playerGroup.position.y + 4.5,
+        playerGroup.position.y + 4.2,
         playerGroup.position.z + Math.cos(playerGroup.rotation.y) * 11
       );
       camera.position.lerp(targetCam, 0.15);
@@ -499,21 +531,15 @@
       composer.render();
     }
 
-    buildRacingWorld({
-      title: "Nouakchott NFS Ultimate",
-      description: "Jeu de course de supercars avec nitro, parcs et mode multijoueur en ligne intégré !",
-      carColor: 0xff0055
+    buildProWorld({
+      title: "Nouakchott Hyper-Race V9",
+      description: "Moteur physique avancé, véhicules aérodynamiques et graphismes PBR immersifs.",
+      carColor: 0xf43f5e
     });
     animate();
 
-    window.openModal = (id) => {
-      closeModals();
-      document.getElementById(id).style.display = 'flex';
-      if (id === 'api-modal') document.getElementById('api-key-input').value = localStorage.getItem('gemini_api_key') || '';
-    };
-    window.closeModals = () => {
-      document.querySelectorAll('.modal-box').forEach(m => m.style.display = 'none');
-    };
+    window.openModal = (id) => { closeModals(); document.getElementById(id).style.display = 'flex'; };
+    window.closeModals = () => { document.querySelectorAll('.modal-box').forEach(m => m.style.display = 'none'); };
     window.saveApiKey = () => {
       const k = document.getElementById('api-key-input').value.trim();
       if (k) { localStorage.setItem('gemini_api_key', k); alert("Clé API enregistrée !"); closeModals(); }
