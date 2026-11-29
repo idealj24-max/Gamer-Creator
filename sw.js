@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gamer-creator-v24';
+const CACHE_NAME = 'gamer-creator-v25';
 const ASSETS = ['./index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
