@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#05070b" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator | Nouakchott NFS Edition</title>
+  <title>Gamer-Creator | AI Game Engine Studio</title>
   <style>
     :root {
       --bg: #05070b;
-      --panel: rgba(10, 14, 23, 0.92);
+      --panel: rgba(10, 14, 23, 0.94);
       --cyan: #00f0ff;
       --cyan-glow: rgba(0, 240, 255, 0.4);
       --text: #f0f6fc;
@@ -20,7 +20,6 @@
     body, html { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
     #canvas-container { position: fixed; inset: 0; z-index: 1; }
 
-    /* HUD & Interface */
     #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
     .pointer-auto { pointer-events: auto; }
 
@@ -30,22 +29,20 @@
     .pulse { width: 8px; height: 8px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 10px #00ff88; animation: pulse 1.5s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    .controls-top-right { display: flex; gap: 8px; align-items: center; }
-    .btn-action { background: rgba(0, 240, 255, 0.15); border: 1px solid var(--cyan); color: var(--cyan); padding: 8px 12px; border-radius: 10px; font-size: 11px; cursor: pointer; font-weight: 700; text-transform: uppercase; transition: all 0.2s; }
+    .btn-action { background: rgba(0, 240, 255, 0.15); border: 1px solid var(--cyan); color: var(--cyan); padding: 8px 12px; border-radius: 10px; font-size: 11px; cursor: pointer; font-weight: 700; text-transform: uppercase; }
     .btn-action:hover { background: var(--cyan); color: #000; box-shadow: 0 0 15px var(--cyan); }
 
-    /* Panneau d'Objectif */
-    .game-objective { position: fixed; top: 68px; left: 12px; background: rgba(5,7,11,0.85); border-left: 3px solid var(--cyan); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 11px; max-width: 300px; backdrop-filter: blur(8px); pointer-events: none; }
+    .game-objective { position: fixed; top: 68px; left: 12px; background: rgba(5,7,11,0.88); border-left: 3px solid var(--cyan); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 11px; max-width: 320px; backdrop-filter: blur(8px); pointer-events: none; }
 
-    /* Dock Prompt IA & Clé API intégré */
-    .prompt-dock { max-width: 700px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px; backdrop-filter: blur(16px); box-shadow: 0 15px 40px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 8px; }
+    /* Console de Création IA (Prompt Studio) */
+    .prompt-dock { max-width: 720px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 12px; backdrop-filter: blur(16px); box-shadow: 0 15px 40px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 8px; }
     .dock-header { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--cyan); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
     .input-group { display: flex; gap: 8px; }
     input[type="text"], input[type="password"] { flex: 1; background: rgba(0,0,0,0.8); border: 1px solid #30363d; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 12px; outline: none; user-select: text; }
     input:focus { border-color: var(--cyan); box-shadow: 0 0 10px var(--cyan-glow); }
     .btn-generate { background: linear-gradient(135deg, #00f0ff, #0077ff); color: #000; font-weight: 900; border: none; padding: 0 16px; border-radius: 8px; cursor: pointer; font-size: 12px; text-transform: uppercase; }
 
-    /* Contrôles Tactiles Jeu (Nitro, Mitrailleuse, Joystick) */
+    /* Contrôles Actifs du Moteur */
     .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; padding: 10px 12px 90px 12px; pointer-events: none; }
     .joystick-zone { width: 110px; height: 110px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.3); background: rgba(0, 240, 255, 0.05); position: relative; pointer-events: auto; touch-action: none; }
     .joystick-stick { width: 45px; height: 45px; border-radius: 50%; background: rgba(0, 240, 255, 0.7); box-shadow: 0 0 15px var(--cyan); position: absolute; top: 31px; left: 31px; pointer-events: none; }
@@ -53,7 +50,6 @@
     .action-btn { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--cyan); background: rgba(5, 7, 11, 0.8); color: var(--cyan); font-weight: 800; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); text-align: center; }
     .action-btn:active { background: var(--cyan); color: #000; }
 
-    /* Loader */
     #loader-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(5, 7, 11, 0.95); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; backdrop-filter: blur(10px); }
     .spinner { width: 45px; height: 45px; border: 4px solid rgba(0,240,255,0.2); border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.7s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -74,23 +70,23 @@
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: #00f0ff; font-size: 12px; letter-spacing: 1px; font-weight: bold;">GÉNÉRATION DE LA MAP DE NOUAKCHOTT & SUPERCAR...</div>
+    <div id="loader-text" style="color: #00f0ff; font-size: 12px; letter-spacing: 1px; font-weight: bold;">SYNTHÈSE DU JEU PAR L'IA GEMINI (GAMES STUDIO)...</div>
   </div>
 
   <div id="hud">
     <div class="top-bar pointer-auto">
       <div class="brand">
         <div class="pulse"></div>
-        <h1>GAMER-CREATOR</h1>
+        <h1>GAMER-CREATOR STUDIO</h1>
       </div>
-      <div class="controls-top-right">
+      <div>
         <button class="btn-action" onclick="toggleApiKeyInput()">🔑 Clé API Gemini</button>
       </div>
     </div>
 
     <div class="game-objective" id="objective-box">
-      <strong style="color:var(--cyan)" id="world-title">Mission : Nouakchott NFS Street</strong><br/>
-      <span id="world-desc" style="color:#ccc">Utilisez le nitro, traversez les parcs pour booster votre supercar et éliminez les adversaires.</span>
+      <strong style="color:var(--cyan)" id="world-title">Studio Prêt</strong><br/>
+      <span id="world-desc" style="color:#ccc">Entrez votre prompt ci-dessous pour générer l'univers, la map et les règles du jeu.</span>
     </div>
 
     <div class="touch-controls">
@@ -99,26 +95,25 @@
       </div>
       <div class="action-btns">
         <button class="action-btn" id="btn-nitro">NITRO</button>
-        <button class="action-btn" id="btn-fire">PANGBANG</button>
+        <button class="action-btn" id="btn-fire">TIR</button>
       </div>
     </div>
 
-    <!-- Barre de Prompt et Clé API contextuelle -->
     <div class="prompt-dock pointer-auto">
       <div id="api-section" style="display:none; margin-bottom: 6px;">
         <div class="dock-header" style="color: #00ff88; margin-bottom: 4px;">Configuration Clé API Gemini</div>
         <div class="input-group">
-          <input type="password" id="api-key-input" placeholder="Colle ta clé API Gemini ici (AIzaSy...)" />
+          <input type="password" id="api-key-input" placeholder="Colle ta clé API Gemini (AIzaSy...)" />
           <button class="btn-generate" style="background:#00ff88; color:#000;" onclick="saveApiKey()">Enregistrer</button>
         </div>
       </div>
 
       <div class="dock-header">
-        <span>🎮 Moteur Text-to-Game Supercar</span>
+        <span>⚙️ Gamer-Creator Text-to-Game Engine Studio</span>
       </div>
       <div class="input-group">
-        <input type="text" id="prompt-input" value="Course de supercar moderne Need For Speed à Nouakchott avec parcs, nitro et mitrailleuse" />
-        <button class="btn-generate" onclick="generateNouakchottGame()">GÉNÉRER</button>
+        <input type="text" id="prompt-input" value="Course de supercar Need For Speed à Nouakchott avec parcs, nitro et mitrailleuse" />
+        <button class="btn-generate" onclick="compileGameFromAI()">GÉNÉRER LE JEU</button>
       </div>
     </div>
   </div>
@@ -133,7 +128,7 @@
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x05070b, 0.012);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 600);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -144,35 +139,40 @@
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.1, 0.4, 0.7);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.2, 0.4, 0.75);
     composer.addPass(bloomPass);
 
-    scene.add(new THREE.AmbientLight(0x1a233a, 1.5));
-    const dirLight = new THREE.DirectionalLight(0x00f0ff, 3.2);
-    dirLight.position.set(30, 60, 30);
+    scene.add(new THREE.AmbientLight(0x1a233a, 1.6));
+    const dirLight = new THREE.DirectionalLight(0x00f0ff, 3.5);
+    dirLight.position.set(40, 70, 40);
     dirLight.castShadow = true;
     scene.add(dirLight);
 
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // Supercar du joueur
-    const carGeo = new THREE.BoxGeometry(1.6, 0.7, 3.2);
-    const carMat = new THREE.MeshStandardMaterial({ color: 0xff0055, metalness: 0.9, roughness: 0.1, emissive: 0xff0055, emissiveIntensity: 0.3 });
-    const car = new THREE.Mesh(carGeo, carMat);
-    car.position.set(0, 0.5, 0);
-    car.castShadow = true;
-    scene.add(car);
+    // Véhicule modélisé (Supercar)
+    const carGroup = new THREE.Group();
+    const chassisGeo = new THREE.BoxGeometry(1.8, 0.6, 3.8);
+    const chassisMat = new THREE.MeshStandardMaterial({ color: 0xff0055, metalness: 0.9, roughness: 0.1 });
+    const chassis = new THREE.Mesh(chassisGeo, chassisMat);
+    chassis.position.y = 0.4;
+    chassis.castShadow = true;
+    carGroup.add(chassis);
 
-    const headlights = new THREE.PointLight(0x00f0ff, 4, 15);
-    car.add(headlights);
+    // Habitacle vitré
+    const cabinGeo = new THREE.BoxGeometry(1.2, 0.5, 1.8);
+    const cabinMat = new THREE.MeshStandardMaterial({ color: 0x111622, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.8 });
+    const cabin = new THREE.Mesh(cabinGeo, cabinMat);
+    cabin.position.set(0, 0.85, -0.2);
+    carGroup.add(cabin);
 
-    let physics = { speed: 0.35, maxSpeed: 0.8, nitroActive: false, turn: 0 };
-    let score = 0;
-    let parkZones = [];
-    let gadgets = [];
+    scene.add(carGroup);
 
-    // Gestion de la clé API visuelle
+    let physics = { speed: 0.4, maxSpeed: 1.1, nitroActive: false, turn: 0 };
+    let mapObjects = [];
+    let upgradeZones = [];
+
     window.toggleApiKeyInput = () => {
       const section = document.getElementById('api-section');
       section.style.display = section.style.display === 'none' ? 'block' : 'none';
@@ -183,95 +183,116 @@
       const key = document.getElementById('api-key-input').value.trim();
       if (key) {
         localStorage.setItem('gemini_api_key', key);
-        alert("Clé API enregistrée avec succès !");
+        alert("Clé API Gemini enregistrée !");
         toggleApiKeyInput();
       }
     };
 
-    // Construction de la map inspirée de Nouakchott (Avenue Nasser, Parcs arborés, Immeubles urbains)
-    function buildNouakchottMap(title, desc) {
-      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-      parkZones = [];
-      gadgets = [];
-
-      scene.background = new THREE.Color(0x060913);
-
-      // Sol de la route goudronnée
-      const roadGeo = new THREE.PlaneGeometry(350, 350, 32, 32);
-      const roadMat = new THREE.MeshStandardMaterial({ color: 0x111622, roughness: 0.4, metalness: 0.5 });
-      const road = new THREE.Mesh(roadGeo, roadMat);
-      road.rotation.x = -Math.PI / 2;
-      road.receiveShadow = true;
-      worldGroup.add(road);
-
-      // Parcs de Nouakchott (Zones vertes de ravitaillement)
-      const parkMat = new THREE.MeshStandardMaterial({ color: 0x0e3b20, roughness: 0.6, emissive: 0x00ff88, emissiveIntensity: 0.15 });
-      for(let i=0; i<4; i++) {
-        const pGeo = new THREE.BoxGeometry(25, 0.2, 25);
-        const park = new THREE.Mesh(pGeo, parkMat);
-        const px = (i % 2 === 0 ? 1 : -1) * 45;
-        const pz = (i < 2 ? 1 : -1) * 45;
-        park.position.set(px, 0.1, pz);
-        worldGroup.add(park);
-        parkZones.push({ x: px, z: pz, radius: 15 });
-
-        // Gadgets dans le parc
-        const gadGeo = new THREE.IcosahedronGeometry(0.8, 1);
-        const gadMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 2.0 });
-        const gadget = new THREE.Mesh(gadGeo, gadMat);
-        gadget.position.set(px, 1.5, pz);
-        worldGroup.add(gadget);
-        gadgets.push(gadget);
-      }
-
-      // Immeubles et bâtiments style avenue moderne
-      const bMat = new THREE.MeshStandardMaterial({ color: 0x1c2538, roughness: 0.2, metalness: 0.8 });
-      for (let i = 0; i < 35; i++) {
-        const angle = (i / 35) * Math.PI * 2;
-        const dist = 60 + Math.random() * 60;
-        const x = Math.cos(angle) * dist;
-        const z = Math.sin(angle) * dist;
-        const h = 10 + Math.random() * 25;
-        const bGeo = new THREE.BoxGeometry(6, h, 6);
-        const b = new THREE.Mesh(bGeo, bMat);
-        b.position.set(x, h/2, z);
-        b.castShadow = true;
-        worldGroup.add(b);
-      }
-
-      document.getElementById('world-title').textContent = `Mission : ${title}`;
-      document.getElementById('world-desc').textContent = desc;
-      car.position.set(0, 0.5, 0);
-      score = 0;
-    }
-
-    window.generateNouakchottGame = async () => {
+    // Générateur complet de monde basé sur l'IA (Gemini)
+    window.compileGameFromAI = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       const loader = document.getElementById('loader-overlay');
+      const loaderText = document.getElementById('loader-text');
       loader.style.display = 'flex';
+      loaderText.textContent = "INTERROGATION DE L'IA GEMINI POUR STRUCTURER LE JEU...";
 
       const apiKey = localStorage.getItem('gemini_api_key');
-      
+
       try {
+        let gameConfig = {
+          title: "Nouakchott NFS Pro Street",
+          desc: "Course de supercars dans Nouakchott. Passez dans les parcs pour débloquer le nitro et les armes.",
+          groundColor: "#111622",
+          buildingColor: "#1c2538",
+          neonColor: "#00f0ff"
+        };
+
         if (apiKey) {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          const res = ag = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: `Analyse ce jeu de supercar Need For Speed à Nouakchott et renvoie un JSON strict: {"title":"Nouakchott NFS Pro","desc":"Gagnez la course en utilisant nitro et parcs."}` }] }] })
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `Tu es le compilateur du moteur de jeu Gamer-Creator. À partir de ce prompt: "${prompt}", renvoie UNIQUEMENT un objet JSON strict sans markdown: {"title":"Nom du jeu","desc":"Règles et objectifs","groundColor":"#111622","buildingColor":"#1c2538","neonColor":"#ff0055"}` }] }]
+            })
           });
           const data = await res.json();
-          // Simulation génération réussie
+          const raw = data.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+          gameConfig = JSON.parse(raw);
         }
-        await new Promise(r => setTimeout(r, 400));
-        buildNouakchottMap("Nouakchott NFS Street", "Pote, fonce à travers l'avenue, entre dans les parcs pour booster tes armes et active le nitro !");
-      } catch(e) {
-        buildNouakchottMap("Nouakchott NFS Street", "Mode secours actif : map urbaine chargée avec succès.");
+
+        buildGeneratedWorld(gameConfig);
+      } catch (err) {
+        console.warn("Utilisation du mode compilation locale :", err);
+        buildGeneratedWorld({
+          title: "Nouakchott NFS Edition",
+          desc: prompt,
+          groundColor: "#111622",
+          buildingColor: "#1a233a",
+          neonColor: "#00f0ff"
+        });
       } finally {
         loader.style.display = 'none';
       }
     };
 
-    // Contrôles Joystick & Boutons
+    function buildGeneratedWorld(config) {
+      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+      mapObjects = [];
+      upgradeZones = [];
+
+      document.getElementById('world-title').textContent = config.title;
+      document.getElementById('world-desc').textContent = config.desc;
+
+      // Sol Route Nouakchott
+      const groundGeo = new THREE.PlaneGeometry(450, 450, 32, 32);
+      const groundMat = new THREE.MeshStandardMaterial({ color: config.groundColor || 0x111622, roughness: 0.35, metalness: 0.6 });
+      const ground = new THREE.Mesh(groundGeo, groundMat);
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      worldGroup.add(ground);
+
+      // Parcs de la ville (Zones de ravitaillement pour les gadgets)
+      const parkMat = new THREE.MeshStandardMaterial({ color: 0x0b3b1e, roughness: 0.7, emissive: 0x00ff88, emissiveIntensity: 0.2 });
+      for (let i = 0; i < 6; i++) {
+        const pGeo = new THREE.BoxGeometry(30, 0.3, 30);
+        const park = new THREE.Mesh(pGeo, parkMat);
+        const px = (i % 3 - 1) * 70;
+        const pz = (i < 3 ? 1 : -1) * 70;
+        park.position.set(px, 0.15, pz);
+        worldGroup.add(park);
+        upgradeZones.push({ x: px, z: pz, radius: 18 });
+      }
+
+      // Immeubles et décors de la map
+      const bMat = new THREE.MeshStandardMaterial({ color: config.buildingColor || 0x1c2538, roughness: 0.2, metalness: 0.85 });
+      const neonMat = new THREE.MeshStandardMaterial({ color: config.neonColor || 0x00f0ff, emissive: config.neonColor || 0x00f0ff, emissiveIntensity: 2.0 });
+
+      for (let i = 0; i < 45; i++) {
+        const angle = (i / 45) * Math.PI * 2;
+        const dist = 55 + Math.random() * 90;
+        const x = Math.cos(angle) * dist;
+        const z = Math.sin(angle) * dist;
+        const h = 12 + Math.random() * 35;
+        const w = 7;
+
+        const bGeo = new THREE.BoxGeometry(w, h, w);
+        const b = new THREE.Mesh(bGeo, bMat);
+        b.position.set(x, h/2, z);
+        b.castShadow = true;
+        b.receiveShadow = true;
+        worldGroup.add(b);
+
+        // Bande lumineuse néon
+        const stripGeo = new THREE.BoxGeometry(w + 0.2, 0.4, w + 0.2);
+        const strip = new THREE.Mesh(stripGeo, neonMat);
+        strip.position.set(x, h * 0.7, z);
+        worldGroup.add(strip);
+      }
+
+      carGroup.position.set(0, 0, 0);
+    }
+
+    // Contrôles tactiles
     const joyZone = document.getElementById('joystick');
     const stick = document.getElementById('stick');
     let joyActive = false;
@@ -288,61 +309,46 @@
       const rect = joyZone.getBoundingClientRect();
       const touch = e.touches[0];
       let dx = touch.clientX - (rect.left + rect.width / 2);
-      let dy = touch.clientY - (rect.top + rect.height / 2);
-      const dist = Math.hypot(dx, dy);
       const maxD = 35;
-      if (dist > maxD) { dx = (dx / dist) * maxD; dy = (dy / dist) * maxD; }
-      stick.style.transform = `translate(${dx}px, ${dy}px)`;
+      if (Math.abs(dx) > maxD) dx = Math.sign(dx) * maxD;
+      stick.style.transform = `translate(${dx}px, 0px)`;
       physics.turn = dx / maxD;
     }
 
     document.getElementById('btn-nitro').addEventListener('touchstart', () => physics.nitroActive = true);
     document.getElementById('btn-nitro').addEventListener('touchend', () => physics.nitroActive = false);
 
-    document.getElementById('btn-fire').addEventListener('touchstart', () => {
-      // Effet tir mitrailleuse avant
-      headlights.color.set(0xff0000);
-      setTimeout(() => headlights.color.set(0x00f0ff), 150);
-    });
-
-    // Boucle de jeu
+    // Boucle d'exécution du jeu compilé
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
 
-      const speed = physics.nitroActive ? physics.maxSpeed : physics.speed;
-      car.rotation.y -= physics.turn * 0.04;
-      car.translateZ(-speed);
+      const currentSpeed = physics.nitroActive ? physics.maxSpeed : physics.speed;
+      carGroup.rotation.y -= physics.turn * 0.045;
+      carGroup.translateZ(-currentSpeed);
 
       // Limites de la map
-      if (Math.abs(car.position.x) > 160) car.position.x *= -0.95;
-      if (Math.abs(car.position.z) > 160) car.position.z *= -0.95;
+      if (Math.abs(carGroup.position.x) > 200) carGroup.position.x *= -0.95;
+      if (Math.abs(carGroup.position.z) > 200) carGroup.position.z *= -0.95;
 
-      // Vérification passage dans les parcs pour débloquer gadgets
-      parkZones.forEach((park, idx) => {
-        if (Math.hypot(car.position.x - park.x, car.position.z - park.z) < park.radius) {
-          if (gadgets[idx]) {
-            worldGroup.remove(gadgets[idx]);
-            gadgets[idx] = null;
-          }
-        }
-      });
-
-      // Caméra poursuite style NFS
-      const camTarget = new THREE.Vector3(
-        car.position.x + Math.sin(car.rotation.y) * 8,
-        car.position.y + 3.2,
-        car.position.z + Math.cos(car.rotation.y) * 8
+      // Caméra dynamique de suivi
+      const targetCam = new THREE.Vector3(
+        carGroup.position.x + Math.sin(carGroup.rotation.y) * 9,
+        carGroup.position.y + 3.5,
+        carGroup.position.z + Math.cos(carGroup.rotation.y) * 9
       );
-      camera.position.lerp(camTarget, 0.15);
-      camera.lookAt(car.position.x, car.position.y + 0.5, car.position.z);
+      camera.position.lerp(targetCam, 0.15);
+      camera.lookAt(carGroup.position.x, carGroup.position.y + 0.8, carGroup.position.z);
 
       composer.render();
     }
 
-    // Lancement initial
-    buildNouakchottMap("Nouakchott NFS Street", "Partez de l'avenue principale, utilisez le nitro et ravitaillez-vous dans les parcs.");
+    // Lancement par défaut du studio
+    buildGeneratedWorld({
+      title: "Nouakchott NFS Pro Street",
+      desc: "Appuyez sur 'Générer le jeu' pour compiler votre univers avec l'IA.",
+      groundColor: "#111622", buildingColor: "#1c2538", neonColor: "#00f0ff"
+    });
     animate();
 
     window.addEventListener('resize', () => {
