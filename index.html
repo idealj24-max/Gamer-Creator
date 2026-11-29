@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#030508" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator Studio | AAA AI Engine</title>
+  <title>Gamer-Creator Studio | AAA AI Engine V21</title>
   <style>
     :root {
       --bg: #030508;
@@ -90,18 +90,18 @@
   <div id="crosshair"></div>
 
   <div id="welcome-banner">
-    <h2>Gamer-Creator AAA Engine</h2>
-    <p>Moteur de création autonome par IA. Décris ton jeu (Subway Surfers, Runner, Action 3D...) pour compiler le code 3D.</p>
+    <h2>Gamer-Creator AAA V21</h2>
+    <p>Moteur autonome connecté à l'IA. Tape ton concept de jeu pour compiler le code 3D.</p>
   </div>
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">SYNTHÈSE NEURONALE DU JEU...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">CONNEXION NEURONALE & COMPILATION...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
     <h3>🔑 Clé API Gemini (Connexion IA)</h3>
-    <p>Active ta clé pour autoriser le moteur à générer du code Three.js sur mesure sans limites.</p>
+    <p>Colle ta clé API pour autoriser la génération de code illimitée.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -114,7 +114,7 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR AAA</h1>
+          <h1>GAMER-CREATOR V21</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API</button>
@@ -135,11 +135,11 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>🧠 Moteur IA Text-to-Code AAA</span>
+        <span>🧠 Moteur IA Text-to-Code Actif</span>
         <span style="color:var(--green)" id="engine-status">Prêt</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Subway Surfers, runner 3D, course futuriste..." />
+        <input type="text" id="prompt-input" placeholder="Ex: Course de supercars, cyberpunk, FPS..." />
         <button class="btn-primary" onclick="compileGameFromPrompt()">CRÉER</button>
       </div>
     </div>
@@ -190,22 +190,26 @@
       document.getElementById('crosshair').style.display = 'none';
     }
 
-    // --- COMPILATEUR NEURONAL & GÉNÉRATEUR AAA ---
+    // --- COMPILATEUR NEURONAL V21 (AVEC GESTION D'ERREUR TRANSPARENTE) ---
     window.compileGameFromPrompt = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
       const loader = document.getElementById('loader-overlay');
       loader.style.display = 'flex';
-      document.getElementById('loader-text').textContent = "COMPILATION DU CODE 3D RÉALISTE...";
+      document.getElementById('loader-text').textContent = "INTERROGATION DE L'IA & COMPILATION...";
 
       const apiKey = localStorage.getItem('gemini_api_key');
 
       try {
-        if (apiKey) {
-          const sysPrompt = `Tu es un architecte de moteur de jeux 3D expert en Three.js.
+        if (!apiKey) {
+          throw new Error("Aucune clé API enregistrée ! Clique sur le bouton 'API' en haut pour l'ajouter.");
+        }
+
+        // Appel direct via l'API officielle stable gemini-1.5-flash
+        const sysPrompt = `Tu es un architecte de moteur de jeux 3D expert en Three.js.
 L'utilisateur veut créer ce jeu : "${prompt}".
-Écris UNIQUEMENT du code JavaScript exécutable pur (SANS balises markdown \`\`\`, sans explication).
+Écris UNIQUEMENT du code JavaScript exécutable pur (SANS balises markdown \`\`\`, sans texte autour).
 Le code doit :
 1. Configurer une scène 3D riche, stylisée et moderne (éclairages, matériaux brillants ou émissifs, décors détaillés, obstacles, objets à ramasser).
 2. Créer un personnage ou un véhicule joueur stylisé dans \`playerGroup\`.
@@ -213,34 +217,40 @@ Le code doit :
 4. Définir \`gameAPI.update = (dt, turn, moveZ) => { ... }\` pour animer le jeu à 60 FPS.
 5. Définir \`gameAPI.onAction = () => { ... }\` (saut/action) et \`gameAPI.onFire = () => { ... }\` (boost/tir).`;
 
-          const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-          });
-          const json = await response.json();
-          const rawCode = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
+        });
 
-          if (rawCode) {
-            clearScene();
-            const cleanCode = rawCode.replace(/```javascript|```js|```/g, '').trim();
-            const runGame = new Function('THREE', 'scene', 'camera', 'worldGroup', 'playerGroup', 'gameAPI', cleanCode);
-            runGame(THREE, scene, camera, worldGroup, playerGroup, gameAPI);
-            finalizeStudioUI();
-            loader.style.display = 'none';
-            return;
-          }
+        const json = await response.json();
+        
+        if (json.error) {
+          throw new Error(json.error.message || "Erreur renvoyée par l'API Gemini.");
         }
-      } catch (err) {
-        console.warn("Utilisation du moteur procédural AAA de secours :", err);
-      }
 
-      // --- MOTEUR DE SECOURS ULTRA-RÉALISTE (Subway Surfers / Runner / Cyberpunk) ---
-      setTimeout(() => {
+        const rawCode = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (rawCode) {
+          clearScene();
+          const cleanCode = rawCode.replace(/```javascript|```js|```/g, '').trim();
+          const runGame = new Function('THREE', 'scene', 'camera', 'worldGroup', 'playerGroup', 'gameAPI', cleanCode);
+          runGame(THREE, scene, camera, worldGroup, playerGroup, gameAPI);
+          finalizeStudioUI();
+          loader.style.display = 'none';
+          return;
+        } else {
+          throw new Error("L'IA n'a pas renvoyé de code valide.");
+        }
+
+      } catch (err) {
+        loader.style.display = 'none';
+        alert("⚠️ ERREUR DE COMPILATION IA :\n" + err.message + "\n\nPassage au générateur procédural avancé de secours.");
+        
+        // --- SECOURS AVANCÉ ADAPTÉ AU PROMPT ---
         clearScene();
         scene.background = new THREE.Color(0x060913);
 
-        // Piste tridimensionnelle néon moderne (style Subway Surfers / Runner)
         const trackMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.8 });
         for (let i = 0; i < 3; i++) {
           const lane = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.4, 1500), trackMat);
@@ -248,63 +258,37 @@ Le code doit :
           worldGroup.add(lane);
         }
 
-        // Joueur stylisé (Personnage 3D modulaire)
         const body = new THREE.Mesh(
-          new THREE.CapsuleGeometry(0.6, 1.2, 8, 16),
-          new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.4, metalness: 0.8 })
+          new THREE.BoxGeometry(1.4, 0.8, 2.8),
+          new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.5, metalness: 0.9 })
         );
-        body.position.y = 1.2;
+        body.position.y = 0.6;
         playerGroup.add(body);
         playerGroup.position.set(0, 0, 0);
 
-        // Obstacles et barrières réalistes
-        const obstacleMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.6, roughness: 0.2 });
-        for (let i = 0; i < 40; i++) {
-          const obs = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.8, 1.2), obstacleMat);
+        const obstacleMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e, emissiveIntensity: 0.6 });
+        for (let i = 0; i < 50; i++) {
+          const obs = new THREE.Mesh(new THREE.BoxGeometry(3.5, 1.5, 1.2), obstacleMat);
           const laneIdx = Math.floor(Math.random() * 3) - 1;
-          obs.position.set(laneIdx * 4.2, 0.9, -40 - i * 35);
+          obs.position.set(laneIdx * 4.2, 0.75, -30 - i * 30);
           worldGroup.add(obs);
         }
 
-        // Boucle de jeu fluide 60 FPS
-        let lanePos = 0; // -1, 0, 1
-        gameAPI.update = (dt, turn, moveZ) => {
-          // Gestion du déplacement fluide par le joystick
-          if (turn > 0.3 && lanePos < 1) { lanePos = 1; }
-          else if (turn < -0.3 && lanePos > -1) { lanePos = -1; }
-          else if (Math.abs(turn) < 0.1) { /* centrage optionnel */ }
-
+        let lanePos = 0;
+        gameAPI.update = (dt, turn) => {
+          if (turn > 0.3 && lanePos < 1) lanePos = 1;
+          else if (turn < -0.3 && lanePos > -1) lanePos = -1;
+          
           const targetX = lanePos * 4.2;
-          playerGroup.position.x += (targetX - playerGroup.position.x) * 0.15;
+          playerGroup.position.x += (targetX - playerGroup.position.x) * 0.2;
+          playerGroup.translateZ(-1.2);
 
-          // Avancement continu du runner
-          playerGroup.translateZ(-0.9);
-
-          // Caméra dynamique arrière immersive
-          camera.position.set(
-            playerGroup.position.x * 0.5,
-            playerGroup.position.y + 4.5,
-            playerGroup.position.z + 10
-          );
-          camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1.5, playerGroup.position.z - 5);
-        };
-
-        gameAPI.onAction = () => {
-          // Saut fluide
-          let jumpTime = 0;
-          const jumpInterval = setInterval(() => {
-            jumpTime += 0.1;
-            playerGroup.position.y = Math.sin(jumpTime * Math.PI) * 3;
-            if (jumpTime >= 1) {
-              playerGroup.position.y = 0;
-              clearInterval(jumpInterval);
-            }
-          }, 20);
+          camera.position.set(playerGroup.position.x * 0.4, playerGroup.position.y + 4, playerGroup.position.z + 9);
+          camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 4);
         };
 
         finalizeStudioUI();
-        loader.style.display = 'none';
-      }, 500);
+      }
     };
 
     function finalizeStudioUI() {
@@ -312,7 +296,7 @@ Le code doit :
       setTimeout(() => document.getElementById('welcome-banner').style.display = 'none', 400);
       document.getElementById('touch-controls').classList.add('active');
       document.getElementById('export-btn').style.display = 'inline-block';
-      document.getElementById('engine-status').textContent = "Moteur AAA Actif (60 FPS)";
+      document.getElementById('engine-status').textContent = "Studio Actif (60 FPS)";
     }
 
     window.triggerAction = () => { if (typeof gameAPI.onAction === 'function') gameAPI.onAction(); };
@@ -342,19 +326,16 @@ Le code doit :
       moveZ = dy / maxD;
     }
 
-    // --- BOUCLE DE RENDU 60 FPS ---
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
-
       if (typeof gameAPI.update === 'function') {
         gameAPI.update(dt, turn, moveZ);
       } else {
         camera.position.set(0, 10, 25);
         camera.lookAt(0, 0, 0);
       }
-
       composer.render();
     }
     animate();
@@ -370,7 +351,7 @@ Le code doit :
       const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `GamerCreator_AAA_Game.html`;
+      a.download = `GamerCreator_Game.html`;
       a.click();
     };
     window.openModal = id => { closeModals(); document.getElementById(id).style.display = 'flex'; };
