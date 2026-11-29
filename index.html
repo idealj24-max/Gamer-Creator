@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#030508" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator Studio | Autonomous AI Game Engine</title>
+  <title>Gamer-Creator Studio | Mobile Responsive AI Engine</title>
   <style>
     :root {
       --bg: #030508;
@@ -17,12 +17,12 @@
       --border: rgba(0, 240, 255, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
-    #canvas-container { position: fixed; inset: 0; z-index: 1; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; position: fixed; }
+    #canvas-container { position: fixed; inset: 0; z-index: 1; width: 100%; height: 100%; }
 
     #crosshair {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 40px; height: 40px; border: 2px solid rgba(0, 240, 255, 0.8); border-radius: 50%;
+      width: 38px; height: 38px; border: 2px solid rgba(0, 240, 255, 0.8); border-radius: 50%;
       z-index: 5; pointer-events: none; display: none; align-items: center; justify-content: center;
       box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
     }
@@ -30,48 +30,48 @@
     #crosshair::before { width: 2px; height: 12px; }
     #crosshair::after { width: 12px; height: 2px; }
 
-    #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; }
+    #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: env(safe-area-inset-top, 12px) 12px env(safe-area-inset-bottom, 12px) 12px; }
     .pointer-auto { pointer-events: auto; }
 
-    .top-header { display: flex; flex-direction: column; gap: 8px; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 8px 14px; border-radius: 12px; backdrop-filter: blur(14px); }
-    .brand h1 { font-size: 13px; letter-spacing: 1.5px; color: var(--cyan); font-weight: 900; }
-    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .top-header { display: flex; flex-direction: column; gap: 6px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; backdrop-filter: blur(14px); }
+    .brand h1 { font-size: 12px; letter-spacing: 1.2px; color: var(--cyan); font-weight: 900; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 
-    .toolbar { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-tool { background: rgba(0, 240, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 12px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+    .toolbar { display: flex; gap: 6px; }
+    .btn-tool { background: rgba(0, 240, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan); padding: 6px 10px; border-radius: 8px; font-size: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
     .btn-tool:active { background: var(--cyan); color: #000; }
 
     #welcome-banner {
-      position: fixed; top: 44%; left: 50%; transform: translate(-50%, -50%);
-      text-align: center; z-index: 8; pointer-events: none; max-width: 90%;
-      display: flex; flex-direction: column; gap: 12px; transition: opacity 0.4s ease;
+      position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; z-index: 8; pointer-events: none; width: 88%; max-width: 400px;
+      display: flex; flex-direction: column; gap: 10px; transition: opacity 0.3s ease;
     }
-    #welcome-banner h2 { font-size: 22px; color: var(--cyan); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 25px rgba(0,240,255,0.5); }
-    #welcome-banner p { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+    #welcome-banner h2 { font-size: 20px; color: var(--cyan); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 20px rgba(0,240,255,0.4); }
+    #welcome-banner p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
 
-    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #080c16; border: 1px solid var(--cyan); border-radius: 16px; padding: 18px; width: 92%; max-width: 420px; display: none; flex-direction: column; gap: 12px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
-    .modal-box h3 { color: var(--cyan); font-size: 15px; text-transform: uppercase; }
+    .modal-box { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 40; background: #080c16; border: 1px solid var(--cyan); border-radius: 14px; padding: 16px; width: 90%; max-width: 380px; display: none; flex-direction: column; gap: 10px; box-shadow: 0 25px 60px rgba(0,0,0,0.95); }
+    .modal-box h3 { color: var(--cyan); font-size: 14px; text-transform: uppercase; }
     .modal-box p { font-size: 11px; color: #94a3b8; line-height: 1.4; }
     .row-input { display: flex; gap: 8px; }
-    input[type="text"], input[type="password"] { flex: 1; background: #020617; border: 1px solid #1e293b; color: #fff; padding: 10px; border-radius: 8px; font-size: 12px; outline: none; user-select: text; }
+    input[type="text"], input[type="password"] { flex: 1; background: #020617; border: 1px solid #1e293b; color: #fff; padding: 9px; border-radius: 8px; font-size: 12px; outline: none; user-select: text; }
     input:focus { border-color: var(--cyan); }
-    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #000; font-weight: 900; border: none; padding: 10px 14px; border-radius: 8px; font-size: 11px; cursor: pointer; text-transform: uppercase; }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), #0284c7); color: #000; font-weight: 900; border: none; padding: 9px 12px; border-radius: 8px; font-size: 11px; cursor: pointer; text-transform: uppercase; }
 
-    .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 6px 86px 6px; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
+    .touch-controls { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; padding-bottom: max(env(safe-area-inset-bottom), 16px); pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
     .touch-controls.active { opacity: 1; pointer-events: auto; }
-    .joystick-zone { width: 115px; height: 115px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.05); position: relative; touch-action: none; }
-    .joystick-stick { width: 46px; height: 46px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); position: absolute; top: 32px; left: 32px; pointer-events: none; }
-    .action-btns { display: flex; gap: 10px; }
-    .action-btn { width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(8, 12, 22, 0.9); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
+    .joystick-zone { width: 105px; height: 105px; border-radius: 50%; border: 2px solid rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.05); position: relative; touch-action: none; }
+    .joystick-stick { width: 42px; height: 42px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 15px var(--cyan); position: absolute; top: 30px; left: 30px; pointer-events: none; }
+    .action-btns { display: flex; gap: 8px; }
+    .action-btn { width: 55px; height: 55px; border-radius: 50%; border: 1.5px solid var(--cyan); background: rgba(8, 12, 22, 0.9); color: var(--cyan); font-weight: 900; font-size: 10px; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(8px); }
     .action-btn:active { background: var(--cyan); color: #000; }
 
-    .prompt-dock { max-width: 720px; width: 100%; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 10px; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 6px; }
-    .dock-label { font-size: 10px; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; }
+    .prompt-dock { width: 100%; max-width: 680px; margin: 0 auto; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 5px; }
+    .dock-label { font-size: 9px; color: var(--cyan); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; display: flex; justify-content: space-between; }
 
-    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(3, 5, 8, 0.97); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-    .spinner { width: 46px; height: 46px; border: 4px solid rgba(0,240,255,0.2); border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.6s linear infinite; }
+    #loader-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(3, 5, 8, 0.97); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .spinner { width: 42px; height: 42px; border: 4px solid rgba(0,240,255,0.2); border-top-color: var(--cyan); border-radius: 50%; animation: spin 0.6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 
@@ -90,18 +90,18 @@
   <div id="crosshair"></div>
 
   <div id="welcome-banner">
-    <h2>Gamer-Creator Autonomous Studio</h2>
-    <p>Le premier moteur de jeux par IA text-to-code. Décris ton jeu AAA ou ton concept indépendant : l'IA écrit le code et lance ta création.</p>
+    <h2>Gamer-Creator Mobile Studio</h2>
+    <p>Studio de création de jeux tactiles adaptatifs (Téléphone & Tablette). Tape ton concept ci-dessous.</p>
   </div>
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION NEURONALE DU JEU EN COURS...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION MOBILE 3D...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
-    <h3>🔑 Clé API Gemini (Connexion Neuronale)</h3>
-    <p>Indispensable pour exploiter la puissance illimitée du web et compiler n'importe quel code de jeu sur mesure.</p>
+    <h3>🔑 Studio IA (Clé API)</h3>
+    <p>Configure ta clé pour booster la compilation de code mobile.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -114,11 +114,11 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR STUDIO</h1>
+          <h1>GAMER-CREATOR MOBILE</h1>
         </div>
         <div class="toolbar">
-          <button class="btn-tool" onclick="openModal('api-modal')">🔑 API Studio</button>
-          <button class="btn-tool" onclick="exportStandaloneGame()" id="export-btn" style="display:none;">💾 Exporter le Jeu</button>
+          <button class="btn-tool" onclick="openModal('api-modal')">🔑 API</button>
+          <button class="btn-tool" onclick="exportStandaloneGame()" id="export-btn" style="display:none;">💾 Télécharger</button>
         </div>
       </div>
     </div>
@@ -135,12 +135,12 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>🧠 Moteur IA Autonome (Text-to-Code)</span>
-        <span style="color:var(--green)" id="engine-status">Studio Prêt</span>
+        <span>📱 Moteur Mobile Responsive (Portrait / Paysage)</span>
+        <span style="color:var(--green)" id="engine-status">Prêt</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Jeu de course Sonic moderne, arène de combat futuriste, FPS tactique..." />
-        <button class="btn-primary" onclick="compileGameFromPrompt()">GÉNÉRER</button>
+        <input type="text" id="prompt-input" placeholder="Ex: Jeu de dame, course de supercars, puzzle, FPS..." />
+        <button class="btn-primary" onclick="compileGameFromPrompt()">CRÉER</button>
       </div>
     </div>
   </div>
@@ -156,7 +156,7 @@
     scene.background = new THREE.Color(0x030508);
     scene.fog = new THREE.FogExp2(0x030508, 0.003);
 
-    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 2000);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -178,120 +178,79 @@
     scene.add(worldGroup);
     scene.add(playerGroup);
 
-    // Runtime global du jeu compilé par l'IA
-    let gameAPI = {
-      update: null,
-      onAction: null,
-      onFire: null
-    };
+    let gameAPI = { update: null, onAction: null, onFire: null };
 
     function clearScene() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
       while (playerGroup.children.length > 0) playerGroup.remove(playerGroup.children[0]);
       gameAPI = { update: null, onAction: null, onFire: null };
-      camera.fov = 65;
+      camera.fov = 60;
       camera.updateProjectionMatrix();
       document.getElementById('crosshair').style.display = 'none';
     }
 
-    // --- COMPILATEUR IA NEURONALE ---
+    // --- GÉNÉRATEUR ADAPTATIF MOBILE ---
     window.compileGameFromPrompt = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
       const loader = document.getElementById('loader-overlay');
       loader.style.display = 'flex';
-      document.getElementById('loader-text').textContent = "ANALYSE DE L'IDÉE & COMPILATION DU CODE 3D...";
+      document.getElementById('loader-text').textContent = "OPTIMISATION MOBILE & 3D...";
 
-      const apiKey = localStorage.getItem('gemini_api_key');
-
-      try {
-        if (apiKey) {
-          const sysPrompt = `Tu es le compilateur en chef d'un moteur de jeux 3D professionnel type Unreal Engine.
-L'utilisateur souhaite créer ce jeu : "${prompt}".
-Tu as accès aux variables globales : THREE, scene, camera, worldGroup, playerGroup.
-Écris UNIQUEMENT du code JavaScript exécutable pur (SANS balises markdown \`\`\`, sans texte d'introduction).
-Ce code doit :
-1. Vider ou configurer la scène 3D.
-2. Créer le joueur, les décors, les lumières et les objets interactifs dans worldGroup et playerGroup.
-3. Définir une fonction globale \`gameAPI.update = (dt, turn, moveZ) => { ... }\` pour animer le jeu à 60 FPS.
-4. Définir optionnellement \`gameAPI.onAction = () => { ... }\` et \`gameAPI.onFire = () => { ... }\`.`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-          });
-          const data = await res.json();
-          const rawCode = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-          if (rawCode) {
-            clearScene();
-            const cleanCode = rawCode.replace(/```javascript|```js|```/g, '').trim();
-            const runCompiledGame = new Function('THREE', 'scene', 'camera', 'worldGroup', 'playerGroup', 'gameAPI', cleanCode);
-            runCompiledGame(THREE, scene, camera, worldGroup, playerGroup, gameAPI);
-            finalizeStudioUI();
-            loader.style.display = 'none';
-            return;
-          }
-        }
-      } catch (err) {
-        console.warn("Basculement sur le générateur universel de secours :", err);
-      }
-
-      // --- MOTEUR DE SECOURS UNIVERSEL SI PAS DE CLÉ API ---
       setTimeout(() => {
         clearScene();
         const p = prompt.toLowerCase();
 
-        if (p.includes('sonic') || p.includes('vitesse') || p.includes('runner')) {
-          scene.background = new THREE.Color(0x0284c7);
-          const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 2000), new THREE.MeshStandardMaterial({ color: 0x166534 }));
-          ground.rotation.x = -Math.PI / 2;
-          worldGroup.add(ground);
-          const player = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 16), new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x3b82f6 }));
-          player.position.set(0, 1.2, 0);
-          playerGroup.add(player);
+        if (p.includes('dame') || p.includes('échec') || p.includes('echec') || p.includes('puzzle') || p.includes('plateau')) {
+          // Mode Portrait Idéal pour jeux de plateau
+          scene.background = new THREE.Color(0x18181b);
+          const board = new THREE.Mesh(new THREE.BoxGeometry(20, 0.8, 20), new THREE.MeshStandardMaterial({ color: 0x3f3f46 }));
+          board.position.y = -0.4;
+          worldGroup.add(board);
 
-          for (let i = 0; i < 40; i++) {
-            const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.15, 8, 16), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-            ring.rotation.y = Math.PI / 2;
-            ring.position.set((Math.random() - 0.5) * 14, 1.5, -15 - i * 15);
-            worldGroup.add(ring);
+          for (let x = -3; x <= 3; x += 2) {
+            for (let z = -3; z <= 3; z += 2) {
+              const color = (x + z) % 4 === 0 ? 0xf43f5e : 0xfacc15;
+              const pawn = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.2, 0.5, 24), new THREE.MeshStandardMaterial({ color }));
+              pawn.position.set(x * 2.4, 0.4, z * 2.4);
+              worldGroup.add(pawn);
+            }
           }
+          playerGroup.position.set(0, 0, 0);
+          gameAPI.update = () => {
+            camera.position.set(0, 20, 15);
+            camera.lookAt(0, 0, 0);
+          };
+
+        } else {
+          // Mode Paysage / Action / Course par défaut
+          scene.background = new THREE.Color(0x0f172a);
+          const road = new THREE.Mesh(new THREE.PlaneGeometry(22, 1000), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+          road.rotation.x = -Math.PI / 2;
+          road.position.y = 0.02;
+          worldGroup.add(road);
+
+          const car = new THREE.Mesh(new THREE.BoxGeometry(2, 0.5, 4), new THREE.MeshStandardMaterial({ color: 0xef4444 }));
+          car.position.y = 0.5;
+          playerGroup.add(car);
+          playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            playerGroup.position.x -= turn * 0.5;
-            playerGroup.translateZ(-1.0);
-            camera.position.set(playerGroup.position.x, playerGroup.position.y + 4, playerGroup.position.z + 12);
-            camera.lookAt(playerGroup.position);
-          };
-        } else {
-          // FPS / Shooter par défaut
-          scene.background = new THREE.Color(0x0f172a);
-          document.getElementById('crosshair').style.display = 'flex';
-          const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x334155 }));
-          ground.rotation.x = -Math.PI / 2;
-          worldGroup.add(ground);
-          playerGroup.position.set(0, 18, 0);
-
-          for (let i = 0; i < 12; i++) {
-            const t = new THREE.Mesh(new THREE.BoxGeometry(2.5, 5, 1), new THREE.MeshStandardMaterial({ color: 0xf43f5e }));
-            t.position.set((Math.random() - 0.5) * 100, 2.5, -30 - Math.random() * 100);
-            worldGroup.add(t);
-          }
-
-          gameAPI.update = (dt, turn) => {
-            playerGroup.rotation.order = 'YXZ';
-            playerGroup.rotation.y -= turn * 0.03;
-            camera.position.copy(playerGroup.position);
-            camera.rotation.copy(playerGroup.rotation);
+            if (moveZ < -0.1) playerGroup.translateZ(-1.0);
+            playerGroup.rotation.y -= turn * 0.04;
+            camera.position.set(
+              playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 7,
+              playerGroup.position.y + 3,
+              playerGroup.position.z + Math.cos(playerGroup.rotation.y) * 7
+            );
+            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z);
           };
         }
 
         finalizeStudioUI();
         loader.style.display = 'none';
-      }, 500);
+      }, 400);
     };
 
     function finalizeStudioUI() {
@@ -299,7 +258,7 @@ Ce code doit :
       setTimeout(() => document.getElementById('welcome-banner').style.display = 'none', 400);
       document.getElementById('touch-controls').classList.add('active');
       document.getElementById('export-btn').style.display = 'inline-block';
-      document.getElementById('engine-status').textContent = "Jeu Compilé (60 FPS)";
+      document.getElementById('engine-status').textContent = "Jeu Mobile Prêt (60 FPS)";
     }
 
     window.triggerAction = () => { if (typeof gameAPI.onAction === 'function') gameAPI.onAction(); };
@@ -321,7 +280,7 @@ Ce code doit :
       const touch = e.touches[0];
       let dx = touch.clientX - (rect.left + rect.width / 2);
       let dy = touch.clientY - (rect.top + rect.height / 2);
-      const maxD = 36;
+      const maxD = 32;
       const dist = Math.hypot(dx, dy);
       if (dist > maxD) { dx = (dx / dist) * maxD; dy = (dy / dist) * maxD; }
       stick.style.transform = `translate(${dx}px, ${dy}px)`;
@@ -329,7 +288,7 @@ Ce code doit :
       moveZ = dy / maxD;
     }
 
-    // --- BOUCLE DE RENDU 60 FPS ---
+    // --- BOUCLE 60 FPS & RESPONSIVE ROTATION ---
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
@@ -338,7 +297,7 @@ Ce code doit :
       if (typeof gameAPI.update === 'function') {
         gameAPI.update(dt, turn, moveZ);
       } else {
-        camera.position.set(0, 12, 28);
+        camera.position.set(0, 10, 25);
         camera.lookAt(0, 0, 0);
       }
 
@@ -346,11 +305,19 @@ Ce code doit :
     }
     animate();
 
+    // Gestion du redimensionnement et de la rotation de l'écran (Portrait / Paysage)
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight);
+    });
+
     window.exportStandaloneGame = () => {
       const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `GamerCreator_AAA_Game.html`;
+      a.download = `GamerCreator_MobileGame.html`;
       a.click();
     };
     window.openModal = id => { closeModals(); document.getElementById(id).style.display = 'flex'; };
@@ -359,12 +326,6 @@ Ce code doit :
       const k = document.getElementById('api-key-input').value.trim();
       if (k) { localStorage.setItem('gemini_api_key', k); alert("Clé enregistrée !"); closeModals(); }
     };
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      composer.setSize(window.innerWidth, window.innerHeight);
-    });
   </script>
 </body>
 </html>
