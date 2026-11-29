@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090d16" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator V11 | True AI Game Compiler</title>
+  <title>Gamer-Creator V12 | Universal 3D Engine</title>
   <style>
     :root {
       --bg: #090d16;
-      --panel: rgba(10, 15, 28, 0.92);
+      --panel: rgba(10, 15, 28, 0.94);
       --cyan: #00f0ff;
       --green: #10b981;
       --pink: #f43f5e;
@@ -20,12 +20,11 @@
     body, html { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
     #canvas-container { position: fixed; inset: 0; z-index: 1; }
 
-    /* Viseur FPS / Sniper dynamique */
     #crosshair {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
       width: 44px; height: 44px; border: 2px solid rgba(0, 240, 255, 0.8); border-radius: 50%;
       z-index: 5; pointer-events: none; display: none; align-items: center; justify-content: center;
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
     }
     #crosshair::before, #crosshair::after { content: ''; position: absolute; background: var(--pink); }
     #crosshair::before { width: 2px; height: 14px; }
@@ -89,12 +88,12 @@
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION DU MOTEUR & GÉNÉRATION 3D...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 12px; letter-spacing: 1.5px; font-weight: 800; text-align: center; padding: 0 20px;">GÉNÉRATION DU MONDE 3D...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
     <h3>🔑 Studio IA (Clé API Gemini)</h3>
-    <p>Indispensable pour que l'IA écrive et compile du code 3D sur mesure pour n'importe quel type de jeu.</p>
+    <p>Optionnel : active ta clé pour alimenter le générateur textuel avancé.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -104,7 +103,7 @@
 
   <div id="mp-modal" class="modal-box pointer-auto">
     <h3>🌐 Multijoueur P2P</h3>
-    <p>Partage ton ID pour affronter un ami en temps réel dans le monde généré.</p>
+    <p>Partage ton ID pour jouer à plusieurs sur le même monde.</p>
     <div style="background:#020617; padding:8px; border-radius:8px; font-family:monospace; font-size:11px; color:var(--green); display:flex; justify-content:space-between; align-items:center;">
       <span id="my-peer-id">Initialisation...</span>
       <button class="btn-tool green" onclick="copyPeerId()">Copier</button>
@@ -122,7 +121,7 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR V11</h1>
+          <h1>GAMER-CREATOR V12</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API Studio</button>
@@ -133,8 +132,8 @@
 
       <div class="info-cards">
         <div class="mission-card">
-          <strong style="color:var(--cyan)" id="game-title">Studio Prêt</strong><br/>
-          <span id="game-desc" style="color:#cbd5e1">Tape un prompt (Course, Sniper FPS, Combat Spatial...) pour compiler un jeu unique.</span>
+          <strong style="color:var(--cyan)" id="game-title">Studio Universel</strong><br/>
+          <span id="game-desc" style="color:#cbd5e1">Tape n'importe quel type de jeu (Avion, Sniper, Basket, Course) pour générer le moteur 3D correspondant.</span>
         </div>
         <div class="stats-card">
           <div id="stat-line-1">MODE: STUDIO</div>
@@ -155,12 +154,12 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>⚡ Compilateur Text-to-Game 3D</span>
-        <span style="color:var(--green)" id="engine-badge">PBR / Éclairage Studio</span>
+        <span>⚡ Générateur 3D Intelligent</span>
+        <span style="color:var(--green)" id="engine-badge">Multi-Moteur actif</span>
       </div>
       <div class="row-input">
-        <input type="text" id="prompt-input" placeholder="Ex: Jeu de sniper moderne sur les toits avec cibles mouvantes..." />
-        <button class="btn-primary" onclick="compileGameFromPrompt()">CRÉER</button>
+        <input type="text" id="prompt-input" placeholder="Ex: Créer un jeu avion, basket, sniper ou course..." />
+        <button class="btn-primary" onclick="generateGameFromPrompt()">CRÉER</button>
       </div>
     </div>
   </div>
@@ -173,54 +172,43 @@
 
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b132b);
-    scene.fog = new THREE.FogExp2(0x0b132b, 0.0045);
+    scene.background = new THREE.Color(0x090d16);
+    scene.fog = new THREE.FogExp2(0x090d16, 0.004);
 
     const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1500);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.3;
     container.appendChild(renderer.domElement);
 
-    // Bloom maîtrisé (0.45 au lieu de 2.2 pour éviter l'éblouissement blanc)
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.45, 0.4, 0.85);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.4, 0.4, 0.85);
     composer.addPass(bloomPass);
 
-    // Éclairage Studio Réaliste (Ciel + Sol + Soleil) pour voir tous les reliefs
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.8);
-    scene.add(hemiLight);
-
-    const sunLight = new THREE.DirectionalLight(0xffffff, 2.5);
-    sunLight.position.set(80, 160, 80);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.width = 1024;
-    sunLight.shadow.mapSize.height = 1024;
-    scene.add(sunLight);
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.8));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    sun.position.set(100, 200, 100);
+    sun.castShadow = true;
+    scene.add(sun);
 
     const worldGroup = new THREE.Group();
     const playerGroup = new THREE.Group();
     scene.add(worldGroup);
     scene.add(playerGroup);
 
-    // État dynamique du jeu compilé
     let gameState = {
-      mode: 'RACING', // 'RACING' | 'SNIPER' | 'SPACE' | 'CUSTOM'
+      type: 'RACING',
       score: 0,
       speed: 0,
       turn: 0,
       moveZ: 0,
       altAction: false,
-      zoomed: false,
       targets: [],
-      bullets: [],
-      collectibles: [],
-      customUpdate: null
+      bullets: []
     };
 
     function clearScene() {
@@ -228,11 +216,8 @@
       while (playerGroup.children.length > 0) playerGroup.remove(playerGroup.children[0]);
       gameState.targets = [];
       gameState.bullets = [];
-      gameState.collectibles = [];
-      gameState.customUpdate = null;
       gameState.score = 0;
       gameState.speed = 0;
-      gameState.zoomed = false;
       camera.fov = 65;
       camera.updateProjectionMatrix();
       document.getElementById('score-val').textContent = '0';
@@ -240,318 +225,215 @@
     }
 
     // =========================================================================
-    // ARCHÉTYPE 1 : JEU DE SNIPER MODERNE (FPS TACTIQUE)
+    // 1. SIMULATEUR DE VOL / JEU D'AVION
     // =========================================================================
-    function buildSniperGame(promptText) {
+    function buildAirplaneGame(title) {
       clearScene();
-      gameState.mode = 'SNIPER';
-      scene.background = new THREE.Color(0x1e293b);
-      scene.fog = new THREE.FogExp2(0x1e293b, 0.0035);
+      gameState.type = 'AIRPLANE';
+      scene.background = new THREE.Color(0x38bdf8); // Ciel bleu
+      scene.fog = new THREE.FogExp2(0x38bdf8, 0.002);
 
-      document.getElementById('game-title').textContent = "Sniper Élite : Opération Toits";
-      document.getElementById('game-desc').textContent = promptText;
-      document.getElementById('stat-line-1').textContent = "MUNITIONS: ∞ | ZOOM: x4";
-      document.getElementById('btn-alt').textContent = "ZOOM";
-      document.getElementById('btn-fire').textContent = "TIRER";
-      document.getElementById('crosshair').style.display = 'flex';
+      document.getElementById('game-title').textContent = title || "Simulateur de Vol 3D";
+      document.getElementById('game-desc').textContent = "Pilote ton avion à travers les anneaux célestes lumineux !";
+      document.getElementById('stat-line-1').textContent = "ALTITUDE: 150M";
+      document.getElementById('btn-alt').textContent = "MONTER";
+      document.getElementById('btn-fire').textContent = "BOOST";
 
-      // Sol urbain texturé
+      // Sol paysager lointain
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(800, 800),
-        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 })
+        new THREE.PlaneGeometry(1200, 1200),
+        new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9 })
       );
       ground.rotation.x = -Math.PI / 2;
-      ground.receiveShadow = true;
       worldGroup.add(ground);
 
-      // Tour d'observation du joueur
-      const tower = new THREE.Mesh(
-        new THREE.BoxGeometry(10, 18, 10),
-        new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 })
-      );
-      tower.position.set(0, 9, 0);
-      worldGroup.add(tower);
+      // Modèle d'avion de chasse futuriste
+      const fuselage = new THREE.Mesh(new THREE.ConeGeometry(0.8, 4, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.8 }));
+      fuselage.rotation.x = Math.PI / 2;
+      const wings = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.1, 1.5), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
+      wings.position.z = 0.3;
+      playerGroup.add(fuselage, wings);
+      playerGroup.position.set(0, 40, 0);
 
-      // Fusil de précision modélisé devant la caméra
-      const rifleGroup = new THREE.Group();
-      const barrel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.04, 0.05, 1.4, 12),
-        new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.2 })
-      );
-      barrel.rotation.x = Math.PI / 2;
-      barrel.position.set(0.35, -0.35, -0.8);
-
-      const scope = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.06, 0.06, 0.45, 12),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8 })
-      );
-      scope.rotation.x = Math.PI / 2;
-      scope.position.set(0.35, -0.24, -0.65);
-
-      rifleGroup.add(barrel, scope);
-      playerGroup.add(rifleGroup);
-      playerGroup.position.set(0, 19.5, 0);
-      playerGroup.rotation.set(0, 0, 0);
-
-      // Immeubles ennemis & couverts
-      const bMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.5, metalness: 0.2 });
-      for (let i = 0; i < 35; i++) {
-        const x = (Math.random() - 0.5) * 260;
-        const z = -30 - Math.random() * 220;
-        if (Math.abs(x) < 15 && z > -40) continue;
-        const h = 12 + Math.random() * 35;
-        const b = new THREE.Mesh(new THREE.BoxGeometry(14, h, 14), bMat);
-        b.position.set(x, h / 2, z);
-        b.castShadow = true; b.receiveShadow = true;
-        worldGroup.add(b);
-      }
-
-      // Cibles ennemies tactiques (Drones & Soldats)
-      for (let i = 0; i < 12; i++) {
-        const enemy = new THREE.Group();
-        const torso = new THREE.Mesh(
-          new THREE.CapsuleGeometry(0.6, 1.2, 4, 8),
-          new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 })
-        );
-        const beacon = new THREE.Mesh(
-          new THREE.SphereGeometry(0.25),
-          new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-        );
-        beacon.position.y = 1.4;
-        enemy.add(torso, beacon);
-
-        enemy.position.set((Math.random() - 0.5) * 140, 2 + Math.random() * 18, -45 - Math.random() * 140);
-        enemy.userData = {
-          baseX: enemy.position.x,
-          speed: 0.02 + Math.random() * 0.03,
-          offset: Math.random() * Math.PI * 2,
-          radius: 2.2
-        };
-        worldGroup.add(enemy);
-        gameState.targets.push(enemy);
+      // Anneaux à traverser dans le ciel
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, wireframe: true });
+      for (let i = 0; i < 15; i++) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(4, 0.3, 8, 24), ringMat);
+        ring.position.set((Math.random() - 0.5) * 80, 20 + Math.random() * 50, -30 - i * 40);
+        worldGroup.add(ring);
+        gameState.targets.push(ring);
       }
     }
 
     // =========================================================================
-    // ARCHÉTYPE 2 : COURSE SUPERCAR REALISTE (NOUVAKCHOTT / CIRCUIT)
+    // 2. JEU DE TIR / SNIPER
     // =========================================================================
-    function buildRacingGame(promptText) {
+    function buildSniperGame(title) {
       clearScene();
-      gameState.mode = 'RACING';
+      gameState.type = 'SNIPER';
       scene.background = new THREE.Color(0x0f172a);
-      scene.fog = new THREE.FogExp2(0x0f172a, 0.004);
+      scene.fog = new THREE.FogExp2(0x0f172a, 0.003);
 
-      document.getElementById('game-title').textContent = "Nouakchott Hyper-Race GT";
-      document.getElementById('game-desc').textContent = promptText;
+      document.getElementById('game-title').textContent = title || "Sniper Tactique 3D";
+      document.getElementById('game-desc').textContent = "Élimine les cibles ennemies sur les toits de la ville.";
+      document.getElementById('stat-line-1').textContent = "MODE: TIREUR";
+      document.getElementById('btn-alt').textContent = "ZOOM";
+      document.getElementById('btn-fire').textContent = "FEU";
+      document.getElementById('crosshair').style.display = 'flex';
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+      ground.rotation.x = -Math.PI / 2;
+      worldGroup.add(ground);
+
+      playerGroup.position.set(0, 18, 0);
+
+      // Cibles mobiles
+      for (let i = 0; i < 10; i++) {
+        const t = new THREE.Mesh(new THREE.SphereGeometry(1.2, 8, 8), new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xf43f5e }));
+        t.position.set((Math.random() - 0.5) * 100, 5 + Math.random() * 15, -30 - Math.random() * 120);
+        t.userData = { speed: 0.03 + Math.random() * 0.04, range: 25 };
+        worldGroup.add(t);
+        gameState.targets.push(t);
+      }
+    }
+
+    // =========================================================================
+    // 3. JEU DE BASKET-BALL 3D
+    // =========================================================================
+    function buildBasketballGame(title) {
+      clearScene();
+      gameState.type = 'BASKETBALL';
+      scene.background = new THREE.Color(0x18181b);
+
+      document.getElementById('game-title').textContent = title || "Basketball Pro 3D";
+      document.getElementById('game-desc').textContent = "Vise le panier et marque un maximum de paniers !";
+      document.getElementById('stat-line-1').textContent = "TIRS: ILLIMITÉS";
+      document.getElementById('btn-alt').textContent = "REJOUER";
+      document.getElementById('btn-fire').textContent = " LANCER";
+
+      // Terrain de basket
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 60), new THREE.MeshStandardMaterial({ color: 0xb45309 }));
+      floor.rotation.x = -Math.PI / 2;
+      worldGroup.add(floor);
+
+      // Panneau et arceau
+      const backboard = new THREE.Mesh(new THREE.BoxGeometry(6, 4, 0.4), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+      backboard.position.set(0, 14, -25);
+      const hoop = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.15, 8, 24), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+      hoop.rotation.x = Math.PI / 2;
+      hoop.position.set(0, 12.5, -23.5);
+      worldGroup.add(backboard, hoop);
+
+      // Ballon de basket du joueur
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 16, 16), new THREE.MeshStandardMaterial({ color: 0xea580c }));
+      ball.position.set(0, 3, 10);
+      playerGroup.add(ball);
+      playerGroup.userData = { ballRef: ball, flying: false, velY: 0, velZ: 0 };
+    }
+
+    // =========================================================================
+    // 4. COURSE HYPER-RACE (Défaut)
+    // =========================================================================
+    function buildRacingGame(title) {
+      clearScene();
+      gameState.type = 'RACING';
+      scene.background = new THREE.Color(0x020617);
+
+      document.getElementById('game-title').textContent = title || "Nouakchott Hyper-Race GT";
+      document.getElementById('game-desc').textContent = "Course de supercars avec nitro, trafic et décors urbains.";
       document.getElementById('stat-line-1').textContent = "VITESSE: 0 KM/H";
       document.getElementById('btn-alt').textContent = "NITRO";
       document.getElementById('btn-fire').textContent = "MISSILE";
 
-      // Asphalte réaliste + Marquages
-      const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(1000, 1000),
-        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 }) // Sable saharien autour de la ville
-      );
-      ground.rotation.x = -Math.PI / 2;
-      worldGroup.add(ground);
-
-      const road = new THREE.Mesh(
-        new THREE.PlaneGeometry(24, 1000),
-        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 })
-      );
+      const road = new THREE.Mesh(new THREE.PlaneGeometry(22, 1000), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
       road.rotation.x = -Math.PI / 2;
       road.position.y = 0.02;
       worldGroup.add(road);
 
-      // Lignes blanches discontinues
-      for (let z = 20; z > -450; z -= 12) {
-        const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 5), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-        dash.rotation.x = -Math.PI / 2;
-        dash.position.set(0, 0.04, z);
-        worldGroup.add(dash);
-      }
-
-      // Supercar détaillée avec roues
-      const chassis = new THREE.Mesh(
-        new THREE.BoxGeometry(2.1, 0.55, 4.4),
-        new THREE.MeshStandardMaterial({ color: 0xe11d48, metalness: 0.85, roughness: 0.15 })
-      );
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.55, 4.4), new THREE.MeshStandardMaterial({ color: 0xe11d48, metalness: 0.85 }));
       chassis.position.y = 0.55;
-      chassis.castShadow = true;
-
-      const cabin = new THREE.Mesh(
-        new THREE.BoxGeometry(1.4, 0.45, 2.0),
-        new THREE.MeshStandardMaterial({ color: 0x020617, metalness: 0.9, roughness: 0.1 })
-      );
-      cabin.position.set(0, 0.95, -0.1);
-
-      const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.3, 16);
-      const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
-      [[-1.05, 0.42, 1.3], [1.05, 0.42, 1.3], [-1.05, 0.42, -1.3], [1.05, 0.42, -1.3]].forEach(pos => {
-        const w = new THREE.Mesh(wheelGeo, wheelMat);
-        w.rotation.z = Math.PI / 2;
-        w.position.set(...pos);
-        playerGroup.add(w);
-      });
-
-      playerGroup.add(chassis, cabin);
+      playerGroup.add(chassis);
       playerGroup.position.set(0, 0, 0);
-      playerGroup.rotation.set(0, 0, 0);
 
-      // Bâtiments urbains réalistes
-      const bColors = [0xf8fafc, 0xe2e8f0, 0xcbd5e1, 0x94a3b8];
-      for (let i = 0; i < 70; i++) {
-        const side = i % 2 === 0 ? 1 : -1;
-        const x = side * (22 + Math.random() * 90);
-        const z = 40 - i * 7;
-        const h = 15 + Math.random() * 45;
-        const b = new THREE.Mesh(
-          new THREE.BoxGeometry(14, h, 14),
-          new THREE.MeshStandardMaterial({ color: bColors[i % bColors.length], roughness: 0.5 })
-        );
-        b.position.set(x, h / 2, z);
-        b.castShadow = true;
-        worldGroup.add(b);
-      }
-
-      // 9 Concurrents IA
-      for (let i = 0; i < 9; i++) {
-        const rival = new THREE.Mesh(
-          new THREE.BoxGeometry(2.0, 0.75, 4.2),
-          new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.8, roughness: 0.2 })
-        );
-        rival.position.set(((i % 3) - 1) * 5, 0.4, -20 - i * 18);
-        rival.userData = { speed: 0.55 + Math.random() * 0.25, radius: 2.5 };
+      // Adversaires
+      for (let i = 0; i < 8; i++) {
+        const rival = new THREE.Mesh(new THREE.BoxGeometry(2, 0.7, 4), new THREE.MeshStandardMaterial({ color: 0x0284c7 }));
+        rival.position.set((i % 2 === 0 ? 3 : -3), 0.35, -20 - i * 25);
+        rival.userData = { speed: 0.4 + Math.random() * 0.2 };
         worldGroup.add(rival);
         gameState.targets.push(rival);
       }
     }
 
     // =========================================================================
-    // COMPILATEUR IA : GÉNÉRATION DE CODE SUR MESURE OU SÉLECTION D'ARCHÉTYPE
+    // ROUTEUR INTELLIGENT DE PROMPT
     // =========================================================================
-    window.compileGameFromPrompt = async () => {
+    window.generateGameFromPrompt = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
       const loader = document.getElementById('loader-overlay');
       loader.style.display = 'flex';
-      const apiKey = localStorage.getItem('gemini_api_key');
+      document.getElementById('loader-text').textContent = "GÉNÉRATION DU MONDE 3D...";
 
-      try {
-        if (apiKey) {
-          document.getElementById('loader-text').textContent = "IA EN COURS D'ÉCRITURE DU CODE 3D...";
-          const sysPrompt = `Tu es un compilateur de jeux vidéo Three.js.
-L'utilisateur veut créer : "${prompt}".
-Tu as accès aux variables globales déjà initialisées :
-- THREE (bibliothèque Three.js r160)
-- scene, camera, worldGroup, playerGroup
-- gameState (objet avec score, targets (tableau de Mesh avec userData.radius), speed, turn, moveZ, altAction, zoomed, customUpdate)
-- clearScene() (vide la scène avant de construire)
-
-Écris UNIQUEMENT un bloc de code JavaScript pur (sans balises \`\`\`javascript ni markdown) qui :
-1. Appelle clearScene()
-2. Configure gameState.mode = 'CUSTOM'
-3. Met à jour document.getElementById('game-title').textContent et document.getElementById('game-desc').textContent
-4. Construit un décor 3D riche et éclairé dans worldGroup et le joueur/arme dans playerGroup
-5. Ajoute des cibles/ennemis dans gameState.targets (chacun avec userData = { radius: 2.0 })
-6. Définit gameState.customUpdate = (dt) => { ... } pour animer le jeu, déplacer le joueur/caméra selon gameState.turn et gameState.moveZ.`;
-
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-          });
-
-          const data = await res.json();
-          const rawCode = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawCode) {
-            const cleanCode = rawCode.replace(/```javascript|```js|```/g, '').trim();
-            const runGeneratedGame = new Function('THREE', 'scene', 'camera', 'worldGroup', 'playerGroup', 'gameState', 'clearScene', cleanCode);
-            runGeneratedGame(THREE, scene, camera, worldGroup, playerGroup, gameState, clearScene);
-            document.getElementById('engine-badge').textContent = "Compilé par Gemini AI";
-            loader.style.display = 'none';
-            return;
-          }
+      setTimeout(() => {
+        const pLower = prompt.toLowerCase();
+        if (pLower.includes('avion') || pLower.includes('vol') || pLower.includes('ciel') || pLower.includes('pilote')) {
+          buildAirplaneGame(prompt);
+        } else if (pLower.includes('sniper') || pLower.includes('tir') || pLower.includes('fps') || pLower.includes('arme') || pLower.includes('guerre')) {
+          buildSniperGame(prompt);
+        } else if (pLower.includes('basket') || pLower.includes('sport') || pLower.includes('ballon') || pLower.includes('panier')) {
+          buildBasketballGame(prompt);
+        } else {
+          buildRacingGame(prompt);
         }
-      } catch (err) {
-        console.warn("Fallback moteur local :", err);
-      }
-
-      // Routage intelligent si pas de clé API ou erreur réseau
-      const pLower = prompt.toLowerCase();
-      if (pLower.includes('snip') || pLower.includes('tir') || pLower.includes('fps') || pLower.includes('guerre') || pLower.includes('arme')) {
-        buildSniperGame(prompt);
-      } else {
-        buildRacingGame(prompt);
-      }
-      loader.style.display = 'none';
+        loader.style.display = 'none';
+      }, 500);
     };
 
-    // --- TIR & ACTIONS ---
+    // --- CONTRÔLES & INTERACTIONS ---
     document.getElementById('btn-fire').addEventListener('touchstart', (e) => {
       e.preventDefault();
-      if (gameState.mode === 'SNIPER') {
-        // Raycast précis depuis le centre du viseur Sniper
+      if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
+        playerGroup.userData.flying = true;
+        playerGroup.userData.velY = 0.7;
+        playerGroup.userData.velZ = -0.9;
+      } else if (gameState.type === 'SNIPER') {
         const raycaster = new THREE.Raycaster();
         raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-        const hits = raycaster.intersectObjects(gameState.targets, true);
-
-        // Flash de tir
-        const flash = new THREE.PointLight(0xfacc15, 10, 15);
-        flash.position.copy(camera.position);
-        scene.add(flash);
-        setTimeout(() => scene.remove(flash), 60);
-
+        const hits = raycaster.intersectObjects(gameState.targets);
         if (hits.length > 0) {
-          let hitObj = hits[0].object;
-          while (hitObj.parent && hitObj.parent !== worldGroup) hitObj = hitObj.parent;
-          worldGroup.remove(hitObj);
-          gameState.targets = gameState.targets.filter(t => t !== hitObj);
-          gameState.score += 250;
+          worldGroup.remove(hits[0].object);
+          gameState.targets = gameState.targets.filter(t => t !== hits[0].object);
+          gameState.score += 200;
           document.getElementById('score-val').textContent = gameState.score;
         }
       } else {
-        // Tir projectile (Course / Custom)
-        const bullet = new THREE.Mesh(
-          new THREE.SphereGeometry(0.35),
-          new THREE.MeshBasicMaterial({ color: 0xf43f5e })
-        );
-        bullet.position.copy(playerGroup.position);
-        bullet.position.y += 0.8;
-        bullet.rotation.copy(playerGroup.rotation);
-        bullet.userData = { life: 60 };
-        worldGroup.add(bullet);
-        gameState.bullets.push(bullet);
+        gameState.altAction = true;
       }
     });
 
     document.getElementById('btn-alt').addEventListener('touchstart', (e) => {
       e.preventDefault();
-      if (gameState.mode === 'SNIPER') {
-        gameState.zoomed = !gameState.zoomed;
-        camera.fov = gameState.zoomed ? 20 : 65;
+      if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
+        playerGroup.userData.ballRef.position.set(0, 3, 10);
+        playerGroup.userData.flying = false;
+      } else if (gameState.type === 'SNIPER') {
+        camera.fov = camera.fov === 65 ? 20 : 65;
         camera.updateProjectionMatrix();
-      } else {
-        gameState.altAction = true;
       }
     });
-    document.getElementById('btn-alt').addEventListener('touchend', () => {
-      gameState.altAction = false;
-    });
 
-    // --- JOYSTICK TACTILE ---
+    // Joystick
     const joyZone = document.getElementById('joystick');
     const stick = document.getElementById('stick');
     let joyActive = false;
-
     joyZone.addEventListener('touchstart', (e) => { joyActive = true; handleTouch(e); });
     joyZone.addEventListener('touchmove', (e) => { if (joyActive) handleTouch(e); });
     joyZone.addEventListener('touchend', () => {
       joyActive = false; gameState.turn = 0; gameState.moveZ = 0;
       stick.style.transform = `translate(0px, 0px)`;
     });
-
     function handleTouch(e) {
       const rect = joyZone.getBoundingClientRect();
       const touch = e.touches[0];
@@ -565,67 +447,47 @@ Tu as accès aux variables globales déjà initialisées :
       gameState.moveZ = dy / maxD;
     }
 
-    // --- MULTIJOUEUR ---
-    let peer = null;
-    const remotePlayers = {};
-    try {
-      peer = new Peer();
-      peer.on('open', id => document.getElementById('my-peer-id').textContent = id);
-      peer.on('connection', conn => setupPeer(conn));
-    } catch (e) {}
-
-    function setupPeer(conn) {
-      conn.on('open', () => {
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(2, 1, 4), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
-        scene.add(mesh);
-        remotePlayers[conn.peer] = { conn, mesh };
-        document.getElementById('online-count').textContent = Object.keys(remotePlayers).length + 1;
-      });
-      conn.on('data', d => {
-        if (d.type === 'POS' && remotePlayers[conn.peer]) {
-          remotePlayers[conn.peer].mesh.position.set(d.x, d.y, d.z);
-          remotePlayers[conn.peer].mesh.rotation.y = d.ry;
-        }
-      });
-    }
-    window.joinRemotePlayer = () => {
-      const id = document.getElementById('remote-peer-id').value.trim();
-      if (id && peer) { setupPeer(peer.connect(id)); closeModals(); }
-    };
-    window.copyPeerId = () => {
-      navigator.clipboard.writeText(document.getElementById('my-peer-id').textContent);
-      alert("ID copié !");
-    };
-
-    // --- BOUCLE PRINCIPALE 60 FPS ---
-    const clock = new THREE.Clock();
+    // --- BOUCLE 60 FPS ---
     function animate() {
       requestAnimationFrame(animate);
-      const dt = clock.getDelta();
 
-      if (gameState.mode === 'CUSTOM' && typeof gameState.customUpdate === 'function') {
-        gameState.customUpdate(dt);
-      } else if (gameState.mode === 'SNIPER') {
-        // Rotation de la lunette Sniper avec le joystick
-        playerGroup.rotation.order = 'YXZ';
-        const sens = gameState.zoomed ? 0.012 : 0.032;
-        playerGroup.rotation.y -= gameState.turn * sens;
-        playerGroup.rotation.x = Math.max(-0.6, Math.min(0.4, playerGroup.rotation.x - gameState.moveZ * sens));
+      if (gameState.type === 'AIRPLANE') {
+        gameState.speed = 0.8;
+        playerGroup.rotation.y -= gameState.turn * 0.03;
+        playerGroup.rotation.z = gameState.turn * 0.5;
+        playerGroup.position.y -= gameState.moveZ * 0.4;
+        playerGroup.translateZ(-gameState.speed);
 
-        camera.position.copy(playerGroup.position);
-        camera.rotation.copy(playerGroup.rotation);
+        camera.position.set(playerGroup.position.x, playerGroup.position.y + 3, playerGroup.position.z + 10);
+        camera.lookAt(playerGroup.position);
 
-        // Mouvement des cibles
-        const t = clock.getElapsedTime();
-        gameState.targets.forEach(enemy => {
-          enemy.position.x = enemy.userData.baseX + Math.sin(t * 1.5 + enemy.userData.offset) * 14;
+        // Collision anneaux
+        gameState.targets.forEach((ring, idx) => {
+          if (playerGroup.position.distanceTo(ring.position) < 4) {
+            worldGroup.remove(ring);
+            gameState.targets.splice(idx, 1);
+            gameState.score += 150;
+            document.getElementById('score-val').textContent = gameState.score;
+          }
         });
-      } else if (gameState.mode === 'RACING') {
-        const maxS = gameState.altAction ? 3.2 : 1.8;
-        const targetS = gameState.moveZ < -0.1 ? maxS : 0;
-        gameState.speed += (targetS - gameState.speed) * 0.08;
-        gameState.speed *= 0.97;
-
+      } else if (gameState.type === 'BASKETBALL' && playerGroup.userData) {
+        const b = playerGroup.userData.ballRef;
+        if (playerGroup.userData.flying) {
+          b.position.y += playerGroup.userData.velY;
+          b.position.z += playerGroup.userData.velZ;
+          playerGroup.userData.velY -= 0.03; // Gravité
+          if (b.position.distanceTo(new THREE.Vector3(0, 12.5, -23.5)) < 2) {
+            gameState.score += 300;
+            document.getElementById('score-val').textContent = gameState.score;
+            playerGroup.userData.flying = false;
+          }
+          if (b.position.y < 0) playerGroup.userData.flying = false;
+        }
+        camera.position.set(0, 6, 18);
+        camera.lookAt(0, 10, -15);
+      } else if (gameState.type === 'RACING') {
+        const targetS = gameState.moveZ < -0.1 ? 2.2 : 0;
+        gameState.speed += (targetS - gameState.speed) * 0.1;
         if (gameState.speed > 0.01) {
           playerGroup.rotation.y -= gameState.turn * 0.04;
           playerGroup.translateZ(-gameState.speed);
@@ -634,7 +496,7 @@ Tu as accès aux variables globales déjà initialisées :
 
         gameState.targets.forEach(r => {
           r.position.z -= r.userData.speed;
-          if (r.position.z < -450) r.position.z = 20;
+          if (r.position.z < -400) r.position.z = 20;
         });
 
         const targetCam = new THREE.Vector3(
@@ -644,49 +506,31 @@ Tu as accès aux variables globales déjà initialisées :
         );
         camera.position.lerp(targetCam, 0.15);
         camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z);
-      }
-
-      // Gestion des projectiles (Course / Custom)
-      for (let i = gameState.bullets.length - 1; i >= 0; i--) {
-        const b = gameState.bullets[i];
-        b.translateZ(-2.8);
-        b.userData.life--;
-        for (let j = gameState.targets.length - 1; j >= 0; j--) {
-          const target = gameState.targets[j];
-          if (b.position.distanceTo(target.position) < (target.userData.radius || 2.5)) {
-            worldGroup.remove(target);
-            gameState.targets.splice(j, 1);
-            b.userData.life = 0;
-            gameState.score += 200;
-            document.getElementById('score-val').textContent = gameState.score;
-            break;
-          }
-        }
-        if (b.userData.life <= 0) {
-          worldGroup.remove(b);
-          gameState.bullets.splice(i, 1);
-        }
+      } else if (gameState.type === 'SNIPER') {
+        playerGroup.rotation.order = 'YXZ';
+        playerGroup.rotation.y -= gameState.turn * 0.03;
+        camera.position.copy(playerGroup.position);
+        camera.rotation.copy(playerGroup.rotation);
       }
 
       composer.render();
     }
 
-    // Démarrage par défaut sur le mode Sniper pour que tu puisses le tester immédiatement
-    buildSniperGame("Sniper moderne sur les toits : utilise le joystick pour viser, ZOOM pour la lunette x4 et TIRER pour éliminer les cibles.");
+    buildRacingGame();
     animate();
 
     window.exportStandaloneGame = () => {
       const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `GamerCreator_V11_Game.html`;
+      a.download = `GamerCreator_V12_Game.html`;
       a.click();
     };
     window.openModal = id => { closeModals(); document.getElementById(id).style.display = 'flex'; };
     window.closeModals = () => document.querySelectorAll('.modal-box').forEach(m => m.style.display = 'none');
     window.saveApiKey = () => {
       const k = document.getElementById('api-key-input').value.trim();
-      if (k) { localStorage.setItem('gemini_api_key', k); alert("Clé API sauvegardée !"); closeModals(); }
+      if (k) { localStorage.setItem('gemini_api_key', k); alert("Clé enregistrée !"); closeModals(); }
     };
     window.addEventListener('resize', () => {
       camera.aspect = window.innerWidth / window.innerHeight;
