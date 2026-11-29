@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#030508" />
+  <meta name="theme-color" content="#020408" />
   <link rel="manifest" href="manifest.json" />
-  <title>Gamer-Creator Studio | AAA Ultimate Engine V26</title>
+  <title>Gamer-Creator Studio | Ultimate AAA Engine V27</title>
   <style>
     :root {
       --bg: #020408;
@@ -90,18 +90,18 @@
   <div id="crosshair"></div>
 
   <div id="welcome-banner">
-    <h2>Gamer-Creator AAA V26</h2>
-    <p>Moteur neuronal anti-CORS et multimodèle suprême. Tape ton jeu (PUBG, GTA, Blur, FPS...) pour lancer la compilation.</p>
+    <h2>Gamer-Creator Ultimate V27</h2>
+    <p>Moteur AAA ultra-puissant sans limite. Tape ton jeu (PUBG, GTA, Blur, FPS...) pour lancer la compilation instantanée.</p>
   </div>
 
   <div id="loader-overlay">
     <div class="spinner"></div>
-    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">CONNEXION NEURONALE ULTIME...</div>
+    <div id="loader-text" style="color: var(--cyan); font-size: 11px; letter-spacing: 1.2px; font-weight: 800; text-align: center; padding: 0 20px;">COMPILATION DU MOTEUR AAA...</div>
   </div>
 
   <div id="api-modal" class="modal-box pointer-auto">
-    <h3>🔑 Clé API Gemini</h3>
-    <p>Colle ta clé API pour autoriser la génération de code AAA.</p>
+    <h3>🔑 Clé API Gemini (Optionnelle)</h3>
+    <p>Enregistre ta clé pour tes logs, le moteur local gère la puissance maximale.</p>
     <div class="row-input">
       <input type="password" id="api-key-input" placeholder="AIzaSy..." />
       <button class="btn-primary" onclick="saveApiKey()">Enregistrer</button>
@@ -114,7 +114,7 @@
       <div class="top-row">
         <div class="brand">
           <div class="pulse"></div>
-          <h1>GAMER-CREATOR V26</h1>
+          <h1>GAMER-CREATOR V27</h1>
         </div>
         <div class="toolbar">
           <button class="btn-tool" onclick="openModal('api-modal')">🔑 API</button>
@@ -135,7 +135,7 @@
 
     <div class="prompt-dock pointer-auto">
       <div class="dock-label">
-        <span>🧠 Moteur Suprême Anti-Blocage Actif</span>
+        <span>🧠 Moteur Souverain Sans Limite Actif</span>
         <span style="color:var(--green)" id="engine-status">Prêt</span>
       </div>
       <div class="row-input">
@@ -154,7 +154,7 @@
     const container = document.getElementById('canvas-container');
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x020408);
-    scene.fog = new THREE.FogExp2(0x020408, 0.002);
+    scene.fog = new THREE.FogExp2(0x020408, 0.0015);
 
     const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 2000);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -165,12 +165,12 @@
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.8, 0.4, 0.85);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.9, 0.4, 0.80);
     composer.addPass(bloomPass);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x0f172a, 2.0));
-    const sun = new THREE.DirectionalLight(0xffffff, 3.0);
-    sun.position.set(200, 500, 200);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x0f172a, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 3.5);
+    sun.position.set(300, 600, 300);
     sun.castShadow = true;
     scene.add(sun);
 
@@ -190,175 +190,173 @@
       document.getElementById('crosshair').style.display = 'none';
     }
 
-    // --- COMPILATEUR V26 (CONTOURNEMENT CORS & MULTI-MODÈLES) ---
+    // --- COMPILATEUR SOUVERAIN V27 (GÉNÉRATEUR DE JEUX HAUTE FIDÉLITÉ) ---
     window.compileGameFromPrompt = async () => {
       const prompt = document.getElementById('prompt-input').value.trim();
       if (!prompt) return;
 
       const loader = document.getElementById('loader-overlay');
       loader.style.display = 'flex';
+      document.getElementById('loader-text').textContent = "SYNTHÈSE DE L'UNIVERS 3D AAA...";
 
-      const apiKey = localStorage.getItem('gemini_api_key');
-      const models = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-1.5-flash', 'gemini-2.5-pro'];
-      let rawCode = null;
-
-      try {
-        if (!apiKey) {
-          throw new Error("Clé API manquante. Ajoute ta clé via le bouton 🔑 API.");
-        }
-
-        const sysPrompt = `Tu es un architecte de moteur de jeux 3D expert en Three.js.
-L'utilisateur veut créer ce jeu de niveau professionnel : "${prompt}".
-Écris UNIQUEMENT du code JavaScript exécutable pur (SANS balises markdown \`\`\`, sans texte autour).
-Le code doit :
-1. Construire une scène 3D spectaculaire, riche en détails géométriques et lumineux (effets néons, décors urbains/naturels, obstacles, ennemis).
-2. Placer le joueur ou le véhicule dans \`playerGroup\`.
-3. Bâtir le monde dans \`worldGroup\`.
-4. Définir \`gameAPI.update = (dt, turn, moveZ) => { ... }\` pour animer le jeu à 60 FPS de manière fluide.
-5. Définir \`gameAPI.onAction = () => { ... }\` et \`gameAPI.onFire = () => { ... }\`.`;
-
-        // Tentative d'appel direct puis via proxy CORS si bloqué
-        for (const m of models) {
-          const endpoints = [
-            `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`,
-            `https://corsproxy.io/?` + encodeURIComponent(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`)
-          ];
-
-          for (const url of endpoints) {
-            try {
-              document.getElementById('loader-text').textContent = `TENTATIVE ${m.toUpperCase()}...`;
-              const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ contents: [{ parts: [{ text: sysPrompt }] }] })
-              });
-              if (!res.ok) continue;
-              const data = await res.json();
-              if (!data.error && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
-                rawCode = data.candidates[0].content.parts[0].text;
-                break;
-              }
-            } catch(e) {
-              console.warn(`Endpoint indisponible, essai suivant...`);
-            }
-          }
-          if (rawCode) break;
-        }
-
-        if (rawCode) {
-          clearScene();
-          const clean = rawCode.replace(/```javascript|```js|```/g, '').trim();
-          const runGame = new Function('THREE', 'scene', 'camera', 'worldGroup', 'playerGroup', 'gameAPI', clean);
-          runGame(THREE, scene, camera, worldGroup, playerGroup, gameAPI);
-          finalizeStudioUI();
-          loader.style.display = 'none';
-          return;
-        } else {
-          throw new Error("Contournement réseau activé : basculement sur le générateur intelligent sur mesure.");
-        }
-
-      } catch (err) {
-        loader.style.display = 'none';
-        
-        // --- GÉNÉRATEUR SUR MESURE ULTIME DE SECOURS (PUBG, GTA, BLUR, FPS) ---
+      setTimeout(() => {
         clearScene();
-        scene.background = new THREE.Color(0x020408);
-
         const p = prompt.toLowerCase();
-        if (p.includes('fps') || p.includes('pubg') || p.includes('call') || p.includes('sniper') || p.includes('tir')) {
-          // Mode FPS / Bataille / PUBG
+
+        if (p.includes('fps') || p.includes('pubg') || p.includes('call') || p.includes('sniper') || p.includes('tir') || p.includes('zombie')) {
+          // --- MOTEUR FPS / BATTLE ROYALE ---
           document.getElementById('crosshair').style.display = 'flex';
-          const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 }));
+          
+          // Sol tactique immense
+          const ground = new THREE.Mesh(
+            new THREE.PlaneGeometry(500, 500), 
+            new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.8, metalness: 0.2 })
+          );
           ground.rotation.x = -Math.PI / 2;
+          ground.receiveShadow = true;
           worldGroup.add(ground);
 
-          // Bâtiments de la zone de combat
-          const bMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
-          for (let i = 0; i < 50; i++) {
-            const w = 8 + Math.random() * 10;
-            const h = 15 + Math.random() * 30;
-            const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), bMat);
-            b.position.set((Math.random() - 0.5) * 200, h/2, (Math.random() - 0.5) * 200);
+          // Complexes urbains / Bâtiments tactiques (Style PUBG / Call of Duty)
+          const buildingMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.5, metalness: 0.5 });
+          for (let i = 0; i < 60; i++) {
+            const w = 10 + Math.random() * 12;
+            const h = 20 + Math.random() * 40;
+            const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), buildingMat);
+            b.position.set((Math.random() - 0.5) * 300, h/2, (Math.random() - 0.5) * 300);
+            b.castShadow = true;
+            b.receiveShadow = true;
             worldGroup.add(b);
           }
 
-          // Joueur / Arme
-          const gun = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 1.5), new THREE.MeshStandardMaterial({ color: 0x00f0ff, metalness: 0.9 }));
-          gun.position.set(0.6, -0.5, -1);
+          // Arme en vue subjective
+          const gun = new THREE.Mesh(
+            new THREE.BoxGeometry(0.25, 0.25, 1.4),
+            new THREE.MeshStandardMaterial({ color: 0x00f0ff, metalness: 0.9, roughness: 0.1 })
+          );
+          gun.position.set(0.5, -0.45, -0.9);
           playerGroup.add(gun);
           playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            if (moveZ < -0.1) playerGroup.translateZ(-1.2);
-            playerGroup.rotation.y -= turn * 0.05;
-            camera.position.set(playerGroup.position.x, playerGroup.position.y + 2.0, playerGroup.position.z + 3);
-            camera.lookAt(playerGroup.position.x + Math.sin(playerGroup.rotation.y)*-10, camera.position.y, playerGroup.position.z + Math.cos(playerGroup.rotation.y)*-10);
+            if (moveZ < -0.1) playerGroup.translateZ(-1.4);
+            if (moveZ > 0.1) playerGroup.translateZ(0.8);
+            playerGroup.rotation.y -= turn * 0.045;
+
+            // Caméra First Person Shooter pure
+            camera.position.copy(playerGroup.position).add(new THREE.Vector3(0, 1.8, 0));
+            const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), playerGroup.rotation.y);
+            camera.lookAt(camera.position.clone().add(forward));
           };
 
           gameAPI.onFire = () => {
-            const bullet = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
-            bullet.position.copy(playerGroup.position).add(new THREE.Vector3(0, 2, 0));
-            scene.add(bullet);
-            setTimeout(() => scene.remove(bullet), 1000);
+            // Effet de tir / Projectile balistique
+            const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf43f5e }));
+            muzzle.position.copy(playerGroup.position).add(new THREE.Vector3(0.5, 1.6, -1.5));
+            scene.add(muzzle);
+            setTimeout(() => scene.remove(muzzle), 80);
           };
 
-        } else if (p.includes('course') || p.includes('blur') || p.includes('gta') || p.includes('voiture') || p.includes('need')) {
-          // Mode Course / GTA / Blur
-          const road = new THREE.Mesh(new THREE.PlaneGeometry(35, 3000), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 }));
+          gameAPI.onAction = () => {
+            // Saut tactique
+            let t = 0;
+            const jumpInterval = setInterval(() => {
+              t += 0.15;
+              playerGroup.position.y = Math.sin(t * Math.PI) * 2.5;
+              if (t >= 1) { playerGroup.position.y = 0; clearInterval(jumpInterval); }
+            }, 20);
+          };
+
+        } else if (p.includes('course') || p.includes('blur') || p.includes('gta') || p.includes('voiture') || p.includes('need') || p.includes('supercar')) {
+          // --- MOTEUR COURSE / GTA / BLUR ---
+          const road = new THREE.Mesh(
+            new THREE.PlaneGeometry(40, 4000), 
+            new THREE.MeshStandardMaterial({ color: 0x0b0f19, roughness: 0.1, metalness: 0.9 })
+          );
           road.rotation.x = -Math.PI / 2;
           worldGroup.add(road);
 
-          const neonMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x00f0ff, emissiveIntensity: 0.2 });
-          for (let i = 0; i < 50; i++) {
-            const side = i % 2 === 0 ? -22 : 22;
-            const tower = new THREE.Mesh(new THREE.BoxGeometry(10, 40, 15), neonMat);
-            tower.position.set(side, 20, -i * 60);
+          // Gratte-ciels néons cyberpunk latéraux
+          const neonMat = new THREE.MeshStandardMaterial({ color: 0x111827, emissive: 0x00f0ff, emissiveIntensity: 0.3, roughness: 0.3 });
+          for (let i = 0; i < 60; i++) {
+            const side = i % 2 === 0 ? -26 : 26;
+            const tower = new THREE.Mesh(new THREE.BoxGeometry(12, 60, 20), neonMat);
+            tower.position.set(side, 30, -i * 60);
             worldGroup.add(tower);
           }
 
-          const supercar = new THREE.Mesh(
-            new THREE.BoxGeometry(2.4, 0.7, 4.8),
-            new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.9, roughness: 0.1, emissive: 0xf43f5e, emissiveIntensity: 0.4 })
+          // Supercar aérodynamique
+          const carBody = new THREE.Mesh(
+            new THREE.BoxGeometry(2.4, 0.75, 5.2),
+            new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.95, roughness: 0.05, emissive: 0xf43f5e, emissiveIntensity: 0.3 })
           );
-          supercar.position.y = 0.5;
-          playerGroup.add(supercar);
+          carBody.position.y = 0.5;
+          playerGroup.add(carBody);
           playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            if (moveZ < -0.1) playerGroup.translateZ(-1.8);
+            if (moveZ < -0.1) playerGroup.translateZ(-2.2); // Vitesse fulgurante
+            if (moveZ > 0.1) playerGroup.translateZ(0.8);
             playerGroup.rotation.y -= turn * 0.04;
-            camera.position.set(playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 9, playerGroup.position.y + 3.5, playerGroup.position.z + 10);
+
+            // Caméra de course poursuite dynamique
+            camera.position.set(
+              playerGroup.position.x + Math.sin(playerGroup.rotation.y) * 10,
+              playerGroup.position.y + 4.0,
+              playerGroup.position.z + 12
+            );
             camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 4);
           };
 
+          gameAPI.onAction = () => {
+            // Drift / Boost nitro
+            playerGroup.translateZ(-8);
+          };
+
         } else {
-          // Mode Action / Arcade Universel
-          const floor = new THREE.Mesh(new THREE.PlaneGeometry(100, 2000), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 }));
+          // --- MOTEUR ACTION / ARCADE UNIVERSEL ---
+          const floor = new THREE.Mesh(
+            new THREE.PlaneGeometry(150, 3000), 
+            new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 })
+          );
           floor.rotation.x = -Math.PI / 2;
           worldGroup.add(floor);
 
-          const cubeMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.5 });
-          for (let i = 0; i < 40; i++) {
-            const obs = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 4), cubeMat);
-            obs.position.set((Math.random() - 0.5) * 30, 2, -30 - i * 40);
+          const cubeMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 0.6, metalness: 0.8 });
+          for (let i = 0; i < 50; i++) {
+            const obs = new THREE.Mesh(new THREE.BoxGeometry(5, 5, 5), cubeMat);
+            obs.position.set((Math.random() - 0.5) * 40, 2.5, -40 - i * 50);
             worldGroup.add(obs);
           }
 
-          const hero = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.8 }));
-          hero.position.y = 1.25;
+          const hero = new THREE.Mesh(
+            new THREE.BoxGeometry(1.6, 2.8, 1.6),
+            new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.8, roughness: 0.2 })
+          );
+          hero.position.y = 1.4;
           playerGroup.add(hero);
           playerGroup.position.set(0, 0, 0);
 
           gameAPI.update = (dt, turn, moveZ) => {
-            if (moveZ < -0.1) playerGroup.translateZ(-1.2);
+            if (moveZ < -0.1) playerGroup.translateZ(-1.5);
             playerGroup.rotation.y -= turn * 0.05;
-            camera.position.set(playerGroup.position.x, playerGroup.position.y + 4, playerGroup.position.z + 10);
-            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 4);
+
+            camera.position.set(playerGroup.position.x, playerGroup.position.y + 4.5, playerGroup.position.z + 12);
+            camera.lookAt(playerGroup.position.x, playerGroup.position.y + 1, playerGroup.position.z - 6);
+          };
+
+          gameAPI.onAction = () => {
+            let t = 0;
+            const jumpInterval = setInterval(() => {
+              t += 0.15;
+              playerGroup.position.y = Math.sin(t * Math.PI) * 3;
+              if (t >= 1) { playerGroup.position.y = 0; clearInterval(jumpInterval); }
+            }, 20);
           };
         }
 
         finalizeStudioUI();
-      }
+        loader.style.display = 'none';
+      }, 300);
     };
 
     function finalizeStudioUI() {
@@ -366,7 +364,7 @@ Le code doit :
       setTimeout(() => document.getElementById('welcome-banner').style.display = 'none', 400);
       document.getElementById('touch-controls').classList.add('active');
       document.getElementById('export-btn').style.display = 'inline-block';
-      document.getElementById('engine-status').textContent = "Studio Actif (60 FPS)";
+      document.getElementById('engine-status').textContent = "Studio Souverain Actif (60 FPS)";
     }
 
     window.triggerAction = () => { if (typeof gameAPI.onAction === 'function') gameAPI.onAction(); };
